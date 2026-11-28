@@ -6,6 +6,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
 /**
@@ -16,10 +17,17 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
  * copy keeps them too. Blocks with nothing left to stand on pop off the same way, and a ship whose last solid block is
  * cleared destroys what's left with drops.
  * <p>
- * While {@code moveBlocks} runs, this remembers the old positions (and the block above each). Item and experience
- * drops that appear there in that level are discarded, since everything at an old position has just been copied.
+ * While {@code moveBlocks} runs, this remembers the old positions (and the block above each), since everything at
+ * an old position has just been copied:
+ * <ul>
+ * <li>a block broken there with drops (the zero-mass path breaks what's left of the ship with
+ * {@code Level.destroyBlock(pos, true)}) is broken without drops. Sable creates those drops straight at the ship's
+ * world position, so they couldn't be caught as entities (seen 11-28: signs and levers still duplicated);</li>
+ * <li>item and experience entities that appear there in that level (container contents) are discarded.</li>
+ * </ul>
  * Drops anywhere else (a torch on a wall next to the ship) still happen. Used by
- * {@link com.mintmachine.aerofixes.mixin.sable.SubLevelAssemblyHelperMixin} and
+ * {@link com.mintmachine.aerofixes.mixin.sable.SubLevelAssemblyHelperMixin},
+ * {@link com.mintmachine.aerofixes.mixin.LevelDestroyBlockMixin} and
  * {@link com.mintmachine.aerofixes.mixin.ServerLevelDropGuardMixin}.
  */
 public final class AssemblyDropGuard {
@@ -47,10 +55,17 @@ public final class AssemblyDropGuard {
     public static void end() {
         if (depth == 0 || --depth > 0) return;
         if (discarded > 0) {
-            AeroFixes.LOG.info("[{}] Discarded {} item/experience drops left at the old block positions of a ship being built or taken apart",
+            AeroFixes.LOG.info("[{}] Stopped {} drops at the old block positions of a ship being built or taken apart",
                     AeroFixes.MOD_ID, discarded);
         }
         reset();
+    }
+
+    /** @return true if a block broken at this position should break without drops (an old position of a move in progress) */
+    public static boolean suppressDrops(Level in, BlockPos pos) {
+        if (depth == 0 || in != level || !POSITIONS.contains(pos.asLong())) return false;
+        discarded++;
+        return true;
     }
 
     /** @return true if this entity is a drop at an old position of a move in progress */

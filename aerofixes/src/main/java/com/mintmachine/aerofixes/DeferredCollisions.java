@@ -44,7 +44,7 @@ public final class DeferredCollisions {
     public static void onServerTick(ServerTickEvent.Post event) {
         Hit[] hits;
         synchronized (QUEUE) {
-            if (QUEUE.isEmpty() || SubLevelPhysicsSystem.getCurrentlySteppingSystem() != null) return;
+            if (QUEUE.isEmpty() || SubLevelPhysicsSystem.IN_PHYSICS_STEP) return;
             hits = QUEUE.values().toArray(new Hit[0]);
             QUEUE.clear();
         }

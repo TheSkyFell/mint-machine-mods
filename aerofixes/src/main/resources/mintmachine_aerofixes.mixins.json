@@ -6,7 +6,8 @@
   "mixins": [
     "ServerPlayerTeleportMixin",
     "ServerPlayerRescueMixin",
-    "ServerLevelDropGuardMixin"
+    "ServerLevelDropGuardMixin",
+    "LevelDestroyBlockMixin"
   ],
   "injectors": {
     "defaultRequire": 1
