@@ -20,6 +20,8 @@ import net.neoforged.neoforge.common.NeoForge;
  * longer freeze the server.</li>
  * <li><b>Disassembly check</b> ({@link DisassemblyCheck}): a ship can't be taken apart into blocks that are in the
  * way.</li>
+ * <li><b>Portable Engine</b> ({@link PortableEngineFix}): an engine broken for turning against its network no longer
+ * puts itself back.</li>
  * <li><b>Teleport guard</b> ({@link TeleportGuard}): a ship's blocks are stored far out in the world, in Sable's
  * "plot grid". Anything that aims a player at a block on a ship, such as Relics' Chorus Staff, gets a position out
  * there. Sable moves such positions to where the ship really is for two of the three ways a player is teleported, but

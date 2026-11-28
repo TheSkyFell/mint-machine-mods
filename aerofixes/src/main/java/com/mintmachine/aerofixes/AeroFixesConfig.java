@@ -14,6 +14,7 @@ final class AeroFixesConfig {
     static final ModConfigSpec.BooleanValue DROP_GUARD;
     static final ModConfigSpec.BooleanValue DEFERRED_COLLISIONS;
     static final ModConfigSpec.BooleanValue DISASSEMBLY_CHECK;
+    static final ModConfigSpec.BooleanValue PORTABLE_ENGINE;
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
@@ -30,6 +31,10 @@ final class AeroFixesConfig {
                         "The Physics Assembler refuses to take a ship apart where blocks with a collision shape or a block entity",
                         "(chests, machines, walls, End portals) are in the way, instead of overwriting them")
                 .define("disassemblyCheck", true);
+        PORTABLE_ENGINE = b.comment(
+                        "A Portable Engine broken for turning against its network stays broken (it used to put itself back after dropping,",
+                        "which duplicated it)")
+                .define("portableEngine", true);
         b.pop();
         b.push("teleports");
         TELEPORT_GUARD = b.comment(
@@ -70,6 +75,10 @@ final class AeroFixesConfig {
 
     static boolean disassemblyCheck() {
         return get(DISASSEMBLY_CHECK);
+    }
+
+    static boolean portableEngine() {
+        return get(PORTABLE_ENGINE);
     }
 
     static boolean teleportGuard() {
