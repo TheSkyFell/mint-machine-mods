@@ -1,0 +1,13 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "com.mintmachine.xaerocurios.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "MinimapItemMixin",
+    "WorldMapItemMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
