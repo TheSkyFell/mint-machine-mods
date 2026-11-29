@@ -36,6 +36,7 @@ Companion mods for the **Create: Mint & Machine** modpack (NeoForge 1.21.1). The
 - **Missions Paths:**
   - Splits the Missions mod's 10 weekly missions between paths, 2 each of Create, Travel, Magic, Farming and Fishing by default, and keeps rerolls in a mission's own path.
   - A path with nothing left is filled from the others, so there are always 10. If anything goes wrong, or it's switched off in `paths.json`, the Missions mod picks as usual.
+  - **Missions data per world (1.0.1):** Missions 0.5.2 fixes its save file to the first world opened in a game session. In single player, opening another world afterwards showed the first world's missions and saved into the first world's folder, and if that world had been deleted, the next save crashed the game. The data now follows the world that is starting, and saving recreates the missions folder if it's missing. Dedicated servers run one world, so nothing changes there.
   - Needs Missions 0.5.2 (it patches that version's `DataStorage`).
 - **Aeronautics Fixes** (each fix can be switched off in its config):
   - **Drop guard:** building or taking apart a ship copies every block and then clears the old places, and blocks that drop their contents when removed (Item Drains, Table Cloths, Portable Engines' fuel, ...) duplicated them. Item and experience drops at the old places are discarded while Sable moves the blocks.

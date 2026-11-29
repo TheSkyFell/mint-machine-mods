@@ -4,7 +4,8 @@
   "package": "com.mintmachine.missionpaths.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "DataStorageMixin"
+    "DataStorageMixin",
+    "DataStorageFileMixin"
   ],
   "injectors": {
     "defaultRequire": 1
