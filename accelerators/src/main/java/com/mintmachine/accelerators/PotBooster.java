@@ -47,6 +47,7 @@ final class PotBooster {
         final ServerLevel level;
         final Map<Long, BotanyPotBlockEntity> pots = new LinkedHashMap<>();
         final Map<Long, BlockEntity> flowers = new LinkedHashMap<>();
+        final Map<Long, BlockEntity> lamps = new LinkedHashMap<>();
 
         Bucket(ServerLevel level) {
             this.level = level;
@@ -57,6 +58,7 @@ final class PotBooster {
     private static int maxReach;
     private static boolean botania;
     private static boolean ars;
+    private static boolean lamps;
 
     private static final Map<PotKey, Float> lastGrowth = new HashMap<>();  // growth seen last time
     private static final Map<PotKey, Integer> lastStage = new HashMap<>(); // growth stage seen last time (for Source)
@@ -77,6 +79,11 @@ final class PotBooster {
         maxReach = max;
         botania = classExists(BotaniaCompat.CLASS);
         ars = classExists(ArsCompat.QUEUE_CLASS) && classExists(ArsCompat.LINK_CLASS);
+        lamps = LampCompat.init();
+        if (!lamps && classExists(LampCompat.CLASS)) {
+            GrowthAccelerators.LOG.warn(LOG_PREFIX + "Thaumaturge's Lamp of Growth has no charge count where this mod expects it "
+                    + "(a Thaumaturge update?), so lamps don't boost pots");
+        }
         disabled = false;
         potErrorLogged = false;
         lastGrowth.clear();
@@ -85,6 +92,7 @@ final class PotBooster {
         List<String> parts = new ArrayList<>();
         if (maxReach > 0) parts.add("Growth Accelerators");
         if (botania) parts.add("Agricarnations");
+        if (lamps) parts.add("Lamps of Growth");
         if (ars) parts.add("Agronomic Sourcelinks");
         GrowthAccelerators.LOG.info(LOG_PREFIX + "Botany Pots work with {}",
                 parts.isEmpty() ? "nothing (no supported mods found)" : String.join(", ", parts));
@@ -110,7 +118,7 @@ final class PotBooster {
         int period = AcceleratorConfig.PERIOD.get();
         if (server.getTickCount() % period != 0) return;
         try {
-            // Gather pots and Agricarnations per level from chunks near players
+            // Gather pots, Agricarnations and Lamps of Growth per level from chunks near players
             Map<ResourceKey<Level>, Bucket> levels = new LinkedHashMap<>();
             int radius = AcceleratorConfig.CHUNK_RADIUS.get();
             for (ServerPlayer player : server.getPlayerList().getPlayers()) {
@@ -125,6 +133,7 @@ final class PotBooster {
                             long key = be.getBlockPos().asLong();
                             if (be instanceof BotanyPotBlockEntity pot) bucket.pots.put(key, pot);
                             else if (botania && BotaniaCompat.isAgricarnation(be)) bucket.flowers.put(key, be);
+                            else if (lamps && LampCompat.isLamp(be)) bucket.lamps.put(key, be);
                         }
                     }
                 }
@@ -132,11 +141,12 @@ final class PotBooster {
             Set<PotKey> seen = new HashSet<>();
             for (Bucket b : levels.values()) {
                 List<BlockEntity> flowers = new ArrayList<>(b.flowers.values());
+                List<BlockEntity> lampList = new ArrayList<>(b.lamps.values());
                 for (Map.Entry<Long, BotanyPotBlockEntity> e : b.pots.entrySet()) {
                     PotKey key = new PotKey(b.level.dimension(), e.getKey());
                     seen.add(key);
                     try {
-                        handlePot(b.level, e.getValue(), flowers, key, period);
+                        handlePot(b.level, e.getValue(), flowers, lampList, key, period);
                     } catch (Exception ex) {
                         if (!potErrorLogged) {
                             potErrorLogged = true;
@@ -170,7 +180,8 @@ final class PotBooster {
         return count;
     }
 
-    private static void handlePot(ServerLevel level, BotanyPotBlockEntity pot, List<BlockEntity> flowers, PotKey key, int period) {
+    private static void handlePot(ServerLevel level, BotanyPotBlockEntity pot, List<BlockEntity> flowers, List<BlockEntity> lampList,
+                                  PotKey key, int period) {
         BlockPos pos = pot.getBlockPos();
         int required = pot.getRequiredGrowthTicks();
         float growth = pot.growthTime();
@@ -202,12 +213,26 @@ final class PotBooster {
                 }
                 bonus = Math.min(bonus + paid * flowerBonus, maxBonus);
             }
+            // Lamps of Growth fill what is left under the cap, one charge each per pot (by default)
+            double lampBonus = AcceleratorConfig.LAMP_BONUS.get();
+            int lampCost = AcceleratorConfig.LAMP_CHARGES.get();
+            int lit = 0;
+            if (bonus < maxBonus && !lampList.isEmpty() && lampBonus > 0) {
+                int need = (int) Math.ceil((maxBonus - bonus) / lampBonus - 1e-9);
+                for (BlockEntity l : lampList) {
+                    if (lit >= need) break;
+                    if (!LampCompat.canHelp(l, pos, lampCost)) continue;
+                    LampCompat.pay(l, lampCost);
+                    lit++;
+                }
+                bonus = Math.min(bonus + lit * lampBonus, maxBonus);
+            }
             if (bonus > 0) {
                 g = (float) Math.min(growth + bonus * period, required);
                 pot.updateGrowthTime(g);
                 if (debug) {
-                    GrowthAccelerators.LOG.info(LOG_PREFIX + "{}: {} accelerator(s), {} agricarnation(s), growth {} -> {} of {}",
-                            pos, accel, paid, Math.round(growth), Math.round(g), required);
+                    GrowthAccelerators.LOG.info(LOG_PREFIX + "{}: {} accelerator(s), {} agricarnation(s), {} lamp(s), growth {} -> {} of {}",
+                            pos, accel, paid, lit, Math.round(growth), Math.round(g), required);
                 }
             }
         }

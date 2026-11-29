@@ -25,6 +25,7 @@ Companion mods for the **Create: Mint & Machine** modpack (NeoForge 1.21.1). The
 - **Combat Rebalance:** Netherite-benchmarked damage, armor, toughness and durability for Mystical Agriculture, Forbidden & Arcanus, Ars Elemental, Ars Technica, Create: Ironworks, Protection Pixel and Create Stuff 'N Additions / Netherite Additions gear.
 - **Growth Accelerators:**
   - Mystical Agriculture Growth Accelerators and Botania Agricarnations speed up Botany Pots.
+  - Thaumaturge Lamps of Growth speed up pots within their 6-block reach too (1.0.2), each paying one of its charges per pot every 10 seconds. A lamp with a redstone signal or no charges left doesn't help.
   - Ars Nouveau Agronomic Sourcelinks get Source from pots.
 - **Jetpack Curio Compat:**
   - Adds a Curios Tank slot.

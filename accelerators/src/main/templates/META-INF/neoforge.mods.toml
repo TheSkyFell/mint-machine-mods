@@ -11,7 +11,7 @@ displayURL="https://github.com/TheSkyFell/mint-machine-mods"
 authors="${mod_authors}"
 credits="Made for the Create: Mint & Machine modpack"
 description='''
-Botany Pots join the other growing machinery: Mystical Agriculture Growth Accelerators below a pot and Botania Agricarnations covering it speed it up (up to 3x, configurable), and Ars Nouveau Agronomic Sourcelinks get Source as a pot's crop grows. Pots that are empty, waxed, full or not growing get no boost. Settings are in config/botanypots_accelerators-common.toml.
+Botany Pots join the other growing machinery: Mystical Agriculture Growth Accelerators below a pot, Botania Agricarnations covering it and Thaumaturge Lamps of Growth near it speed it up (up to 3x, configurable), and Ars Nouveau Agronomic Sourcelinks get Source as a pot's crop grows. Pots that are empty, waxed, full or not growing get no boost. Settings are in config/botanypots_accelerators-common.toml.
 '''
 
 [[dependencies.${mod_id}]]
@@ -51,6 +51,13 @@ Botany Pots join the other growing machinery: Mystical Agriculture Growth Accele
 
 [[dependencies.${mod_id}]]
     modId="ars_nouveau"
+    type="optional"
+    versionRange="[0,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="thaumaturge"
     type="optional"
     versionRange="[0,)"
     ordering="NONE"
