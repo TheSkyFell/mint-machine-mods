@@ -11,7 +11,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /** The hook counter: a hook that landed is a call from the target's own code into a claimward$ handler. */
-class WardPluginTest {
+class HooksTest {
     private static ClassNode target(int callsFromTarget) {
         ClassNode c = new ClassNode();
         c.name = "x/Target";
@@ -30,15 +30,14 @@ class WardPluginTest {
 
     @Test
     void countsHooksAndNamesTheMissingOnes() {
-        WardPlugin p = new WardPlugin();
-        int before = WardPlugin.hookCount();
-        p.postApply("x.Target", target(1), "com.mintmachine.claimward.mixin.FibreGrowthMixin", null);
-        p.postApply("x.Target", target(0), "com.mintmachine.claimward.mixin.TaintSproutingMixin", null);
-        p.postApply("x.Target", target(2), "com.mintmachine.claimward.mixin.TaintBiomeManagerMixin", null);
-        assertEquals(before + 3, WardPlugin.hookCount());
-        String missing = WardPlugin.missing();
+        int before = Hooks.count();
+        Hooks.record("com.mintmachine.claimward.mixin.FibreGrowthMixin", Hooks.countIn(target(1)));
+        Hooks.record("com.mintmachine.claimward.mixin.TaintSproutingMixin", Hooks.countIn(target(0)));
+        Hooks.record("com.mintmachine.claimward.mixin.TaintBiomeManagerMixin", Hooks.countIn(target(2)));
+        assertEquals(before + 3, Hooks.count());
+        String missing = Hooks.missing();
         assertTrue(missing.contains("TaintSproutingMixin (0/1)"), missing);
         assertTrue(!missing.contains("FibreGrowthMixin") && !missing.contains("TaintBiomeManagerMixin"), missing);
-        assertEquals(7, WardPlugin.EXPECTED_HOOKS);
+        assertEquals(7, Hooks.EXPECTED_HOOKS);
     }
 }

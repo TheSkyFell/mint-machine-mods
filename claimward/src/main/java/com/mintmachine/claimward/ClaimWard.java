@@ -36,14 +36,14 @@ public final class ClaimWard {
             LOG.warn("[claimward] Open Parties and Claims isn't installed, so no land counts as claimed");
             return;
         }
-        int found = WardPlugin.hookCount();
-        if (found >= WardPlugin.EXPECTED_HOOKS) {
+        int found = Hooks.count();
+        if (found >= Hooks.EXPECTED_HOOKS) {
             LOG.info("[claimward] {} of {} Thaumaturge hooks in place: claimed chunks are safe from taint ({}) and hungry nodes ({})",
-                    found, WardPlugin.EXPECTED_HOOKS, onOff(WardConfig.taint()), onOff(WardConfig.hungryNodes()));
+                    found, Hooks.EXPECTED_HOOKS, onOff(WardConfig.taint()), onOff(WardConfig.hungryNodes()));
         } else {
             LOG.warn("[claimward] Only {} of {} Thaumaturge hooks are in place (missing: {}). Thaumaturge has probably changed; "
                     + "claimed land is only partly protected until Claim Ward is updated",
-                    found, WardPlugin.EXPECTED_HOOKS, WardPlugin.missing());
+                    found, Hooks.EXPECTED_HOOKS, Hooks.missing());
         }
     }
 
