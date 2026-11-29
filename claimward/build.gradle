@@ -14,6 +14,8 @@ dependencies {
     testImplementation platform('org.junit:junit-bom:5.11.4')
     testImplementation 'org.junit.jupiter:junit-jupiter'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    // WardPluginTest builds class nodes; ASM is on the mod's compile path through NeoForge but not on the test's
+    testImplementation 'org.ow2.asm:asm-tree:9.7.1'
 }
 
 tasks.named('test', Test) {
