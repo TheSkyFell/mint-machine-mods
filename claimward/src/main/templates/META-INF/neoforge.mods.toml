@@ -1,0 +1,48 @@
+modLoader="javafml"
+loaderVersion="${loader_version_range}"
+license="${mod_license}"
+issueTrackerURL="https://github.com/TheSkyFell/mint-machine-mods/issues"
+
+[[mods]]
+modId="${mod_id}"
+version="${mod_version}"
+displayName="${mod_name}"
+displayURL="https://github.com/TheSkyFell/mint-machine-mods"
+authors="${mod_authors}"
+credits="Made for the Create: Mint & Machine modpack"
+description='''
+Land claimed with Open Parties and Claims is safe from Thaumaturge's taint: taint can't grow into a claimed chunk or convert its blocks, taint seeds can't appear there, tainted creatures can't spread it there, and the biome there doesn't turn tainted. Hungry nodes can't eat blocks in claimed chunks either. Both can be switched off in claimward-server.toml.
+'''
+
+[[mixins]]
+config="claimward.mixins.json"
+
+[[dependencies.${mod_id}]]
+    modId="neoforge"
+    type="required"
+    versionRange="${neo_version_range}"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="minecraft"
+    type="required"
+    versionRange="${minecraft_version_range}"
+    ordering="NONE"
+    side="BOTH"
+
+# Written against Thaumaturge 1.1.1. Its hooks are optional (see claimward.mixins.json): if a later Thaumaturge
+# renames one, that hook is skipped and the log says which, instead of the game failing to start.
+[[dependencies.${mod_id}]]
+    modId="thaumaturge"
+    type="optional"
+    versionRange="[1.1.0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="openpartiesandclaims"
+    type="optional"
+    versionRange="[0.30.0,)"
+    ordering="AFTER"
+    side="BOTH"

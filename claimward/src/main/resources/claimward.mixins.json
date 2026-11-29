@@ -1,0 +1,18 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "com.mintmachine.claimward.mixin",
+  "plugin": "com.mintmachine.claimward.WardPlugin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "FibreGrowthMixin",
+    "TaintSproutingMixin",
+    "TaintGrazeGoalMixin",
+    "TaintSplosionMixin",
+    "TaintBiomeManagerMixin",
+    "BlockEntityNodeMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

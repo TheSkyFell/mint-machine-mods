@@ -12,6 +12,7 @@ Companion mods for the **Create: Mint & Machine** modpack (NeoForge 1.21.1). The
 | `missionpaths` | Missions Paths | `missions_paths` | `config/missions/paths.json`, plus a `"path"` on each sub-mission in `config/missions/missions.json` |
 | `aerofixes` | Create: Mint & Machine - Aeronautics Fixes | `mintmachine_aerofixes` | `config/mintmachine_aerofixes-common.toml` |
 | `xaerocurios` | Xaero's Map Item Curios Compat | `xaero_map_item_curios` | none (the item is chosen in Xaero's own settings) |
+| `claimward` | Claim Ward | `claimward` | `claimward-server.toml` |
 
 - **Economy:**
   - Villagers and wandering traders trade in Create: Numismatics coins.
@@ -52,6 +53,11 @@ Companion mods for the **Create: Mint & Machine** modpack (NeoForge 1.21.1). The
   - Xaero's Minimap and World Map can need an item before they work (`minimap_item` and `map_item` in their settings), but they only look in the hotbar, off hand and armour. This makes the item count from any Curios slot too.
   - Client side. It changes nothing until one of those settings names an item. Written against Minimap 26.6.0 and World Map 1.47.0; if a Xaero update changes the check, the game logs a mixin error and the item counts from the hotbar, off hand and armour as before.
   - Needs Curios.
+- **Claim Ward:**
+  - Land claimed with Open Parties and Claims is safe from Thaumaturge's taint. In a claimed chunk taint fibres can't grow and blocks can't be converted, no taint seed is planted (by budding, flux goo or flux outbreaks), tainted animals don't spread taint where they graze, taint bursts skip it, and the biome doesn't turn into Tainted Lands. Any claim counts, the server's included.
+  - Hungry nodes can't eat blocks in claimed chunks. They still pull and hurt.
+  - Each protection can be switched off in `claimward-server.toml`.
+  - Server side (also needed in the client pack for single player). Written against Thaumaturge 1.1.1 and Open Parties and Claims 0.33.0. Every hook is optional: if a Thaumaturge update renames one, the game starts anyway and the log names the missing hook (`[claimward] Only 6 of 7 Thaumaturge hooks are in place (missing: ...)`). Without OPAC nothing counts as claimed.
 
 ## Building
 
@@ -61,6 +67,6 @@ Companion mods for the **Create: Mint & Machine** modpack (NeoForge 1.21.1). The
 
 The jars land in each mod's `build/libs/`. GitHub Actions builds every push. The latest jars and build log are pushed to the `ci-output` branch, and are also attached to each run as an artifact.
 
-All eight mods are MIT-licensed (`LICENSE`). Their plain-Java rules have unit tests (`./gradlew test`, also run by `build`). Checks that need the real mods (applying the mixins with the real Mixin transformer, and running against the pack's `missions.json`) were run against the modpack's jars outside this build.
+All nine mods are MIT-licensed (`LICENSE`). Their plain-Java rules have unit tests (`./gradlew test`, also run by `build`). Checks that need the real mods (applying the mixins with the real Mixin transformer, and running against the pack's `missions.json`) were run against the modpack's jars outside this build.
 
 The other mods' classes come from `stubs/`. These are compile-only stand-ins whose signatures are copied from the exact versions in the modpack, and they are never packaged. CI fails if a stub class ends up in a jar. If a mod these depend on changes its API, update the matching stub.
