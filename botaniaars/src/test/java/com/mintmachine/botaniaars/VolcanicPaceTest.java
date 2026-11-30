@@ -1,4 +1,4 @@
-package com.mintmachine.magic;
+package com.mintmachine.botaniaars;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 

@@ -1,4 +1,4 @@
-package com.mintmachine.accelerators;
+package com.mintmachine.botaniaars;
 
 /** Marks growth an Agricarnation is causing right now, on the thread doing it (set by AgricarnationMixin). */
 public final class AgricarnationGrowth {
@@ -18,7 +18,7 @@ public final class AgricarnationGrowth {
     public static boolean blocksSource() {
         if (!ACTIVE.get()) return false;
         try {
-            return !AcceleratorConfig.AGRICARNATION_SOURCE.get();
+            return !BalanceConfig.AGRICARNATION_SOURCE.get();
         } catch (IllegalStateException e) { // config not loaded yet
             return true;
         }

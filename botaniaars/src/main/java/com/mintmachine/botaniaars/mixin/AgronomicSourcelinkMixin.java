@@ -1,7 +1,7 @@
-package com.mintmachine.accelerators.mixin;
+package com.mintmachine.botaniaars.mixin;
 
 import com.hollingsworth.arsnouveau.api.event.SuccessfulTreeGrowthEvent;
-import com.mintmachine.accelerators.AgricarnationGrowth;
+import com.mintmachine.botaniaars.AgricarnationGrowth;
 
 import net.neoforged.neoforge.event.level.block.CropGrowEvent;
 
@@ -18,12 +18,12 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(targets = "com.hollingsworth.arsnouveau.common.block.tile.AgronomicSourcelinkTile", remap = false)
 abstract class AgronomicSourcelinkMixin {
     @Inject(method = "cropGrow", at = @At("HEAD"), cancellable = true)
-    private static void accelerators$skipCrop(CropGrowEvent.Post event, CallbackInfo ci) {
+    private static void botaniaars$skipCrop(CropGrowEvent.Post event, CallbackInfo ci) {
         if (AgricarnationGrowth.blocksSource()) ci.cancel();
     }
 
     @Inject(method = "treeGrow", at = @At("HEAD"), cancellable = true)
-    private static void accelerators$skipTree(SuccessfulTreeGrowthEvent event, CallbackInfo ci) {
+    private static void botaniaars$skipTree(SuccessfulTreeGrowthEvent event, CallbackInfo ci) {
         if (AgricarnationGrowth.blocksSource()) ci.cancel();
     }
 }

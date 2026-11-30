@@ -46,9 +46,9 @@ final class AcceleratorConfig {
                 .defineInRange("stages", 7, 1, 100);
         SOURCE_PER_TREE = b.comment("Source per tree grown from a sapling (Ars's own amount)")
                 .defineInRange("sourcePerTree", 50, 0, 100000);
-        AGRICARNATION_SOURCE = b.comment("Whether growth an Agricarnation causes earns Agronomic Sourcelink Source, in pots and in the world. "
-                        + "Off by default: in the world the flower pays 5 mana for a growth chance worth 20 Source, so with Botania "
-                        + "Revived's pool-to-Source link it turns mana into several times more mana. Crops still grow either way.")
+        AGRICARNATION_SOURCE = b.comment("Whether the part of a pot's growth that Agricarnations pay for earns Agronomic Sourcelink Source. "
+                        + "Off by default: 20 mana buys growth worth more Source than that, and Botania Revived's pool-to-Source link "
+                        + "turns it back into more mana. (For crops in the world, see the Botania & Ars Nouveau Balance mod.)")
                 .define("agricarnationGivesSource", false);
         DEBUG = b.comment("Log every boost and Source event")
                 .define("debug", false);

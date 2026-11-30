@@ -1,4 +1,4 @@
-package com.mintmachine.magic;
+package com.mintmachine.botaniaars;
 
 /** The Volcanic Sourcelink's wait after eating an item. Plain Java, so it can be tested without the game. */
 public final class VolcanicPace {

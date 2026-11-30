@@ -1,4 +1,4 @@
-package com.mintmachine.accelerators;
+package com.mintmachine.botaniaars;
 
 import java.util.List;
 import java.util.Set;
@@ -9,8 +9,8 @@ import org.objectweb.asm.tree.ClassNode;
 import org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin;
 import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
 
-/** Applies the Agricarnation and Agronomic Sourcelink mixins only when both Botania and Ars Nouveau are installed. */
-public final class AcceleratorsMixinPlugin implements IMixinConfigPlugin {
+/** The Volcanic mixin needs Ars Nouveau; the Agricarnation and Agronomic mixins need both Botania and Ars Nouveau. */
+public final class BalanceMixinPlugin implements IMixinConfigPlugin {
     private static boolean loaded(String modId) {
         LoadingModList list = LoadingModList.get();
         return list != null && list.getModFileById(modId) != null;
@@ -18,6 +18,7 @@ public final class AcceleratorsMixinPlugin implements IMixinConfigPlugin {
 
     @Override
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
+        if (mixinClassName.endsWith("VolcanicSourcelinkMixin")) return loaded("ars_nouveau");
         return loaded("botania") && loaded("ars_nouveau");
     }
 

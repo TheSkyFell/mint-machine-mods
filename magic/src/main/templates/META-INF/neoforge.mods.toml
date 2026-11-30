@@ -11,11 +11,8 @@ displayURL="https://github.com/TheSkyFell/mint-machine-mods"
 authors="${mod_authors}"
 credits="Made for the Create: Mint & Machine modpack"
 description='''
-Keeps the pack's magic schools from undercutting each other. Ars Nouveau's Volcanic Sourcelink now takes time to work through fuel instead of turning a lava bucket into Source in an instant: after each item it waits a quarter of the time a Botania Endoflame would take to burn it (configurable). Each item is still worth the same. Settings are in config/mintmachine_magic-common.toml.
+Create: Mint & Machine's own magic choices: Hephaestus Forge values for other schools' items, with their tooltips, and the recipes that link the schools.
 '''
-
-[[mixins]]
-config="mintmachine_magic.mixins.json"
 
 [[dependencies.${mod_id}]]
     modId="neoforge"
@@ -28,13 +25,5 @@ config="mintmachine_magic.mixins.json"
     modId="minecraft"
     type="required"
     versionRange="${minecraft_version_range}"
-    ordering="NONE"
-    side="BOTH"
-
-# Written against Ars Nouveau 5.13.5. If a later version renames the patched method, the wait is skipped (no crash).
-[[dependencies.${mod_id}]]
-    modId="ars_nouveau"
-    type="optional"
-    versionRange="[5.13,)"
     ordering="NONE"
     side="BOTH"

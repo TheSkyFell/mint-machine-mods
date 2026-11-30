@@ -239,7 +239,7 @@ final class PotBooster {
         }
 
         // ---- Source for Agronomic Sourcelinks, for the growth since last time ----
-        // Growth the Agricarnations paid for earns none unless agricarnationGivesSource is on (see AgricarnationGrowth).
+        // Growth the Agricarnations paid for earns none unless agricarnationGivesSource is on.
         if (ars && before != null) {
             boolean sapling = pot.getSeedItem().is(ItemTags.SAPLINGS);
             double grown = SourceCredit.grown(before, g, required);

@@ -1,12 +1,13 @@
 {
   "required": false,
   "minVersion": "0.8",
-  "package": "com.mintmachine.accelerators.mixin",
-  "plugin": "com.mintmachine.accelerators.AcceleratorsMixinPlugin",
+  "package": "com.mintmachine.botaniaars.mixin",
+  "plugin": "com.mintmachine.botaniaars.BalanceMixinPlugin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "AgricarnationMixin",
-    "AgronomicSourcelinkMixin"
+    "AgronomicSourcelinkMixin",
+    "VolcanicSourcelinkMixin"
   ],
   "injectors": {
     "defaultRequire": 0

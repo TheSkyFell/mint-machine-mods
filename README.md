@@ -12,8 +12,9 @@ Companion mods for the **Create: Mint & Machine** modpack (NeoForge 1.21.1). The
 | `missionpaths` | Missions Paths | `missions_paths` | `config/missions/paths.json`, plus a `"path"` on each sub-mission in `config/missions/missions.json` |
 | `aerofixes` | Create: Mint & Machine - Aeronautics Fixes | `mintmachine_aerofixes` | `config/mintmachine_aerofixes-common.toml` |
 | `xaerocurios` | Xaero's Map Item Curios Compat | `xaero_map_item_curios` | none (the item is chosen in Xaero's own settings) |
-| `claimward` | Claim Ward | `claimward` | `claimward-server.toml` |
-| `magic` | Create: Mint & Machine - Magic Balance | `mintmachine_magic` | `config/mintmachine_magic-common.toml` |
+| `claimward` | Thaumaturge OPAC Compat (was Claim Ward) | `claimward` | `claimward-server.toml` |
+| `magic` | Create: Mint & Machine - Magic Balance | `mintmachine_magic` | none yet |
+| `botaniaars` | Botania & Ars Nouveau Balance | `botania_ars_balance` | `config/botania_ars_balance-common.toml` |
 
 - **Economy:**
   - Villagers and wandering traders trade in Create: Numismatics coins.
@@ -24,13 +25,15 @@ Companion mods for the **Create: Mint & Machine** modpack (NeoForge 1.21.1). The
   - Golden and big Starcatcher fish sell for more.
   - Needs Numismatics and Shipping Bin. Create and Starcatcher are optional.
 - **Combat Rebalance:** Netherite-benchmarked damage, armor, toughness and durability for Mystical Agriculture, Forbidden & Arcanus, Ars Elemental, Ars Technica, Create: Ironworks, Protection Pixel and Create Stuff 'N Additions / Netherite Additions gear.
-- **Magic Balance:**
-  - Ars Nouveau's Volcanic Sourcelink waits after each fuel item, for longer the more Source it gave: by default a quarter of the time a Botania Endoflame takes to burn the same fuel (a coal every 10 s, a lava bucket every ~2 minutes). Each item is still worth the same; `volcanicSpeedVsEndoflame` sets the pace, 0 turns it off. The wait is saved with the block.
+- **Botania & Ars Nouveau Balance:**
+  - Growth a Botania Agricarnation buys with mana earns no Ars Nouveau Agronomic Sourcelink Source. Otherwise 5 mana buys growth worth 20 Source, and Botania Revived's pool-to-Source link turns that into several times the mana spent. Crops still grow; natural growth still pays. `agricarnationGivesSource` turns it back on.
+  - The Volcanic Sourcelink waits after each fuel item, for longer the more Source it gave: by default a quarter of the time a Botania Endoflame takes to burn the same fuel (a coal every 10 s, a lava bucket every ~2 minutes). Each item is still worth the same; `volcanicSpeedVsEndoflame` sets the pace, 0 turns it off. The wait is saved with the block.
+- **Magic Balance:** the pack's own magic choices (planned: Hephaestus Forge values and tooltips for other schools' items, the magic link recipes). Empty for now.
 - **Growth Accelerators:**
   - Mystical Agriculture Growth Accelerators and Botania Agricarnations speed up Botany Pots.
   - Thaumaturge Lamps of Growth speed up pots within their 6-block reach too (1.0.2), each paying one of its charges per pot every 10 seconds. A lamp with a redstone signal or no charges left doesn't help.
   - Ars Nouveau Agronomic Sourcelinks get Source from pots.
-  - Growth an Agricarnation pays for with mana earns no Agronomic Source, in pots or in the world (1.0.3; `agricarnationGivesSource` turns it back on). Otherwise 5 mana buys growth worth 20 Source, and Botania Revived's pool-to-Source link turns that into several times the mana spent.
+  - The part of a pot's growth that Agricarnations pay for with mana earns no Agronomic Source (1.0.3; `agricarnationGivesSource` turns it back on). For crops in the world, see Botania & Ars Nouveau Balance.
 - **Jetpack Curio Compat:**
   - Adds a Curios Tank slot.
   - Netherite Jetpack and Exoskeleton refuel from Stuff 'N Additions tanks.
@@ -58,7 +61,7 @@ Companion mods for the **Create: Mint & Machine** modpack (NeoForge 1.21.1). The
   - Xaero's Minimap and World Map can need an item before they work (`minimap_item` and `map_item` in their settings), but they only look in the hotbar, off hand and armour. This makes the item count from any Curios slot too.
   - Client side. It changes nothing until one of those settings names an item. Written against Minimap 26.6.0 and World Map 1.47.0; if a Xaero update changes the check, the game logs a mixin error and the item counts from the hotbar, off hand and armour as before.
   - Needs Curios.
-- **Claim Ward:**
+- **Thaumaturge OPAC Compat** (mod id `claimward`, formerly Claim Ward):
   - Land claimed with Open Parties and Claims is safe from Thaumaturge's taint. In a claimed chunk taint fibres can't grow and blocks can't be converted, no taint seed is planted (by budding, flux goo or flux outbreaks), tainted animals don't spread taint where they graze, taint bursts skip it, and the biome doesn't turn into Tainted Lands. Any claim counts, the server's included.
   - Hungry nodes can't eat blocks in claimed chunks. They still pull and hurt.
   - Each protection can be switched off in `claimward-server.toml`.

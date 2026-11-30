@@ -1,8 +1,8 @@
-package com.mintmachine.magic.mixin;
+package com.mintmachine.botaniaars.mixin;
 
-import com.mintmachine.magic.MagicBalance;
-import com.mintmachine.magic.MagicConfig;
-import com.mintmachine.magic.VolcanicPace;
+import com.mintmachine.botaniaars.BotaniaArsBalance;
+import com.mintmachine.botaniaars.BalanceConfig;
+import com.mintmachine.botaniaars.VolcanicPace;
 
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -22,22 +22,22 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 abstract class VolcanicSourcelinkMixin {
     @Inject(method = "tick", cancellable = true, at = @At(value = "INVOKE", shift = At.Shift.AFTER,
             target = "Lcom/hollingsworth/arsnouveau/common/block/tile/SourcelinkTile;tick()V"))
-    private void mintmachine$waitForFuel(CallbackInfo ci) {
+    private void botaniaars$waitForFuel(CallbackInfo ci) {
         BlockEntity self = (BlockEntity) (Object) this;
         Level level = self.getLevel();
         if (level == null || level.isClientSide) return;
-        if (MagicConfig.volcanicSpeed() <= 0) return;
-        if (level.getGameTime() < self.getData(MagicBalance.NEXT_INTAKE)) ci.cancel();
+        if (BalanceConfig.volcanicSpeed() <= 0) return;
+        if (level.getGameTime() < self.getData(BotaniaArsBalance.NEXT_INTAKE)) ci.cancel();
     }
 
     @ModifyArg(method = "tick", index = 0, at = @At(value = "INVOKE",
             target = "Lcom/hollingsworth/arsnouveau/common/block/tile/VolcanicSourcelinkTile;addSource(I)I"))
-    private int mintmachine$startWait(int source) {
+    private int botaniaars$startWait(int source) {
         BlockEntity self = (BlockEntity) (Object) this;
         Level level = self.getLevel();
-        long wait = VolcanicPace.waitTicks(source, MagicConfig.volcanicSpeed());
+        long wait = VolcanicPace.waitTicks(source, BalanceConfig.volcanicSpeed());
         if (level != null && wait > 0) {
-            self.setData(MagicBalance.NEXT_INTAKE, level.getGameTime() + wait);
+            self.setData(BotaniaArsBalance.NEXT_INTAKE, level.getGameTime() + wait);
             self.setChanged();
         }
         return source;
