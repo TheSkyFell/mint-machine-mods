@@ -13,6 +13,7 @@ Companion mods for the **Create: Mint & Machine** modpack (NeoForge 1.21.1). The
 | `aerofixes` | Create: Mint & Machine - Aeronautics Fixes | `mintmachine_aerofixes` | `config/mintmachine_aerofixes-common.toml` |
 | `xaerocurios` | Xaero's Map Item Curios Compat | `xaero_map_item_curios` | none (the item is chosen in Xaero's own settings) |
 | `claimward` | Claim Ward | `claimward` | `claimward-server.toml` |
+| `magic` | Create: Mint & Machine - Magic Balance | `mintmachine_magic` | `config/mintmachine_magic-common.toml` |
 
 - **Economy:**
   - Villagers and wandering traders trade in Create: Numismatics coins.
@@ -23,6 +24,8 @@ Companion mods for the **Create: Mint & Machine** modpack (NeoForge 1.21.1). The
   - Golden and big Starcatcher fish sell for more.
   - Needs Numismatics and Shipping Bin. Create and Starcatcher are optional.
 - **Combat Rebalance:** Netherite-benchmarked damage, armor, toughness and durability for Mystical Agriculture, Forbidden & Arcanus, Ars Elemental, Ars Technica, Create: Ironworks, Protection Pixel and Create Stuff 'N Additions / Netherite Additions gear.
+- **Magic Balance:**
+  - Ars Nouveau's Volcanic Sourcelink waits after each fuel item, for longer the more Source it gave: by default a quarter of the time a Botania Endoflame takes to burn the same fuel (a coal every 10 s, a lava bucket every ~2 minutes). Each item is still worth the same; `volcanicSpeedVsEndoflame` sets the pace, 0 turns it off. The wait is saved with the block.
 - **Growth Accelerators:**
   - Mystical Agriculture Growth Accelerators and Botania Agricarnations speed up Botany Pots.
   - Thaumaturge Lamps of Growth speed up pots within their 6-block reach too (1.0.2), each paying one of its charges per pot every 10 seconds. A lamp with a redstone signal or no charges left doesn't help.

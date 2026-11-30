@@ -1,0 +1,45 @@
+package com.mintmachine.magic.mixin;
+
+import com.mintmachine.magic.MagicBalance;
+import com.mintmachine.magic.MagicConfig;
+import com.mintmachine.magic.VolcanicPace;
+
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.BlockEntity;
+
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.ModifyArg;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+/**
+ * Ars Nouveau 5.13.5's VolcanicSourcelinkTile.tick(): after the shared sourcelink tick (which hands Source on to jars),
+ * once a second it eats one burnable item from the ground or a pedestal and adds all its Source at once. Here the
+ * item-eating part is skipped until the wait after the last item is over; the hand-off part is untouched.
+ */
+@Mixin(targets = "com.hollingsworth.arsnouveau.common.block.tile.VolcanicSourcelinkTile", remap = false)
+abstract class VolcanicSourcelinkMixin {
+    @Inject(method = "tick", cancellable = true, at = @At(value = "INVOKE", shift = At.Shift.AFTER,
+            target = "Lcom/hollingsworth/arsnouveau/common/block/tile/SourcelinkTile;tick()V"))
+    private void mintmachine$waitForFuel(CallbackInfo ci) {
+        BlockEntity self = (BlockEntity) (Object) this;
+        Level level = self.getLevel();
+        if (level == null || level.isClientSide) return;
+        if (MagicConfig.volcanicSpeed() <= 0) return;
+        if (level.getGameTime() < self.getData(MagicBalance.NEXT_INTAKE)) ci.cancel();
+    }
+
+    @ModifyArg(method = "tick", index = 0, at = @At(value = "INVOKE",
+            target = "Lcom/hollingsworth/arsnouveau/common/block/tile/VolcanicSourcelinkTile;addSource(I)I"))
+    private int mintmachine$startWait(int source) {
+        BlockEntity self = (BlockEntity) (Object) this;
+        Level level = self.getLevel();
+        long wait = VolcanicPace.waitTicks(source, MagicConfig.volcanicSpeed());
+        if (level != null && wait > 0) {
+            self.setData(MagicBalance.NEXT_INTAKE, level.getGameTime() + wait);
+            self.setChanged();
+        }
+        return source;
+    }
+}
