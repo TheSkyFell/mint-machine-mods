@@ -15,8 +15,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /**
  * Ars Nouveau 5.13.5's VolcanicSourcelinkTile.tick(): after the shared sourcelink tick (which hands Source on to jars),
- * once a second it eats one burnable item from the ground or a pedestal and adds all its Source at once. Here the
- * item-eating part is skipped until the wait after the last item is over; the hand-off part is untouched.
+ * once a second it eats one burnable item from every stack on the ground beside it and every pedestal around it, adding
+ * all their Source at once. Here the item-eating part is skipped until the waits for everything eaten so far are over
+ * (they add up, so pedestals don't multiply the pace); the hand-off part is untouched.
  */
 @Mixin(targets = "com.hollingsworth.arsnouveau.common.block.tile.VolcanicSourcelinkTile", remap = false)
 abstract class VolcanicSourcelinkMixin {
@@ -37,7 +38,8 @@ abstract class VolcanicSourcelinkMixin {
         Level level = self.getLevel();
         long wait = VolcanicPace.waitTicks(source, BalanceConfig.volcanicSpeed());
         if (level != null && wait > 0) {
-            self.setData(BotaniaArsBalance.NEXT_INTAKE, level.getGameTime() + wait);
+            long saved = self.getData(BotaniaArsBalance.NEXT_INTAKE);
+            self.setData(BotaniaArsBalance.NEXT_INTAKE, VolcanicPace.nextIntake(saved, level.getGameTime(), wait));
             self.setChanged();
         }
         return source;

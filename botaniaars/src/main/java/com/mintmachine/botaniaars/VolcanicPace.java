@@ -15,4 +15,12 @@ public final class VolcanicPace {
         if (source <= 0 || speed <= 0) return 0;
         return Math.round(source * ENDOFLAME_TICKS_PER_SOURCE / speed);
     }
+
+    /**
+     * The game time the sourcelink may eat again after one more item. Ars eats one item from every stack on the ground
+     * and every pedestal in the same tick, so the waits add up: several items at once wait as long as one at a time.
+     */
+    public static long nextIntake(long savedNextIntake, long gameTime, long waitTicks) {
+        return Math.max(savedNextIntake, gameTime) + Math.max(waitTicks, 0);
+    }
 }
