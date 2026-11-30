@@ -11,7 +11,7 @@ displayURL="https://github.com/TheSkyFell/mint-machine-mods"
 authors="${mod_authors}"
 credits="Made for the Create: Mint & Machine modpack"
 description='''
-Evens out Botania Revived and Ars Nouveau where Botania Revived's link lets mana and Source flow between them. Growth an Agricarnation buys with mana no longer earns Agronomic Sourcelink Source, so mana can't be turned into more mana. The Volcanic Sourcelink takes time to work through fuel instead of turning a lava bucket into Source in an instant (by default a quarter of the time an Endoflame takes; each item is still worth the same). Settings are in config/botania_ars_balance-common.toml.
+Evens out Botania Revived and Ars Nouveau where Botania Revived's link lets mana and Source flow between them. Growth an Agricarnation buys with mana no longer earns Agronomic Sourcelink Source, so mana can't be turned into more mana. The Volcanic Sourcelink takes time to work through fuel instead of turning a lava bucket into Source in an instant (by default a quarter of the time an Endoflame takes; each item is still worth the same). The Mycelial Sourcelink keeps half of each food's Source and eats one food at a time, about as fast as a Gourmaryllis. The Vitalic Sourcelink pays nothing for a while after each payout, so a mob farm can't run it at any speed. Settings are in config/botania_ars_balance-common.toml.
 '''
 
 [[mixins]]

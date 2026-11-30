@@ -20,6 +20,10 @@ import net.neoforged.neoforge.registries.NeoForgeRegistries;
  * <li>The Volcanic Sourcelink takes time to work through fuel: after each item it waits, by default, a quarter of the
  * time an Endoflame would burn the same fuel (one coal every 10 seconds, one lava bucket every 2 minutes). Each item
  * is still worth the same.</li>
+ * <li>The Mycelial Sourcelink keeps half of each food's Source and eats one food at a time, about as fast as a
+ * Gourmaryllis on the same food, instead of one from every stack and pedestal every 2 seconds.</li>
+ * <li>The Vitalic Sourcelink pays nothing for a while after each payout (15 s after a death by default), so a mob farm
+ * can't run it at any speed.</li>
  * </ul>
  * Settings: config/botania_ars_balance-common.toml.
  */
@@ -32,6 +36,14 @@ public final class BotaniaArsBalance {
 
     /** Game time at which a Volcanic Sourcelink may eat its next item; saved with the block. */
     public static final Supplier<AttachmentType<Long>> NEXT_INTAKE = ATTACHMENTS.register("volcanic_next_intake",
+            () -> AttachmentType.builder(() -> 0L).serialize(Codec.LONG).build());
+
+    /** Game time at which a Mycelial Sourcelink may eat its next food; saved with the block. */
+    public static final Supplier<AttachmentType<Long>> MYCELIAL_NEXT_INTAKE = ATTACHMENTS.register("mycelial_next_intake",
+            () -> AttachmentType.builder(() -> 0L).serialize(Codec.LONG).build());
+
+    /** Game time from which a Vitalic Sourcelink's next payout counts; saved with the block. */
+    public static final Supplier<AttachmentType<Long>> VITALIC_NEXT_PAYOUT = ATTACHMENTS.register("vitalic_next_payout",
             () -> AttachmentType.builder(() -> 0L).serialize(Codec.LONG).build());
 
     public BotaniaArsBalance(IEventBus modBus, ModContainer container) {

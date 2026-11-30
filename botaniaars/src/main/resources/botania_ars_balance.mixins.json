@@ -7,7 +7,9 @@
   "mixins": [
     "AgricarnationMixin",
     "AgronomicSourcelinkMixin",
-    "VolcanicSourcelinkMixin"
+    "VolcanicSourcelinkMixin",
+    "MycelialSourcelinkMixin",
+    "VitalicSourceMixin"
   ],
   "injectors": {
     "defaultRequire": 0
