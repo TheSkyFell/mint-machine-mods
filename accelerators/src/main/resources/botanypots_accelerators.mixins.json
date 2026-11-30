@@ -1,0 +1,14 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "com.mintmachine.accelerators.mixin",
+  "plugin": "com.mintmachine.accelerators.AcceleratorsMixinPlugin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "AgricarnationMixin",
+    "AgronomicSourcelinkMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

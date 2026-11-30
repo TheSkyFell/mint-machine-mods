@@ -27,6 +27,7 @@ Companion mods for the **Create: Mint & Machine** modpack (NeoForge 1.21.1). The
   - Mystical Agriculture Growth Accelerators and Botania Agricarnations speed up Botany Pots.
   - Thaumaturge Lamps of Growth speed up pots within their 6-block reach too (1.0.2), each paying one of its charges per pot every 10 seconds. A lamp with a redstone signal or no charges left doesn't help.
   - Ars Nouveau Agronomic Sourcelinks get Source from pots.
+  - Growth an Agricarnation pays for with mana earns no Agronomic Source, in pots or in the world (1.0.3; `agricarnationGivesSource` turns it back on). Otherwise 5 mana buys growth worth 20 Source, and Botania Revived's pool-to-Source link turns that into several times the mana spent.
 - **Jetpack Curio Compat:**
   - Adds a Curios Tank slot.
   - Netherite Jetpack and Exoskeleton refuel from Stuff 'N Additions tanks.

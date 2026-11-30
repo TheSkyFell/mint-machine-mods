@@ -61,7 +61,7 @@ final class PotBooster {
     private static boolean lamps;
 
     private static final Map<PotKey, Float> lastGrowth = new HashMap<>();  // growth seen last time
-    private static final Map<PotKey, Integer> lastStage = new HashMap<>(); // growth stage seen last time (for Source)
+    private static final Map<PotKey, Double> sourceCredit = new HashMap<>(); // part-earned Source units carried over
     private static boolean disabled;
     private static boolean potErrorLogged;
 
@@ -87,7 +87,7 @@ final class PotBooster {
         disabled = false;
         potErrorLogged = false;
         lastGrowth.clear();
-        lastStage.clear();
+        sourceCredit.clear();
 
         List<String> parts = new ArrayList<>();
         if (maxReach > 0) parts.add("Growth Accelerators");
@@ -100,7 +100,7 @@ final class PotBooster {
 
     static void onServerStopped(ServerStoppedEvent event) {
         lastGrowth.clear();
-        lastStage.clear();
+        sourceCredit.clear();
     }
 
     private static boolean classExists(String name) {
@@ -158,15 +158,11 @@ final class PotBooster {
             }
             // Forget pots that are no longer near anyone
             lastGrowth.keySet().retainAll(seen);
-            lastStage.keySet().retainAll(seen);
+            sourceCredit.keySet().retainAll(seen);
         } catch (Exception | LinkageError e) {
             disabled = true;
             GrowthAccelerators.LOG.error(LOG_PREFIX + "Stopped after an error (it will not repeat until the server restarts)", e);
         }
-    }
-
-    private static int stageOf(double growth, double required, int stages) {
-        return required > 0 ? (int) Math.max(0, Math.min(stages, Math.floor(stages * growth / required))) : 0;
     }
 
     private static int acceleratorsBelow(Level level, BlockPos pos) {
@@ -189,11 +185,12 @@ final class PotBooster {
         // Empty, or waxed (its growth is pinned at the maximum)
         if (required <= 0 || growth > required + 1e6) {
             lastGrowth.remove(key);
-            lastStage.remove(key);
+            sourceCredit.remove(key);
             return;
         }
         boolean debug = AcceleratorConfig.DEBUG.get();
         float g = growth;
+        double flowerTicks = 0; // growth this check that Agricarnations paid for with mana
 
         // ---- Boosts: only while the pot is actually growing ----
         if (before != null && growth != before && growth < required) {
@@ -203,6 +200,7 @@ final class PotBooster {
             int accel = acceleratorsBelow(level, pos);
             double bonus = Math.min(accel * AcceleratorConfig.ACCELERATOR_BONUS.get(), maxBonus);
             int paid = 0;
+            double flowerShare = 0;
             if (bonus < maxBonus && !flowers.isEmpty() && flowerBonus > 0) {
                 int need = (int) Math.ceil((maxBonus - bonus) / flowerBonus - 1e-9);
                 for (BlockEntity f : flowers) {
@@ -211,7 +209,9 @@ final class PotBooster {
                     BotaniaCompat.pay(f, mana);
                     paid++;
                 }
-                bonus = Math.min(bonus + paid * flowerBonus, maxBonus);
+                double withFlowers = Math.min(bonus + paid * flowerBonus, maxBonus);
+                flowerShare = withFlowers - bonus;
+                bonus = withFlowers;
             }
             // Lamps of Growth fill what is left under the cap, one charge each per pot (by default)
             double lampBonus = AcceleratorConfig.LAMP_BONUS.get();
@@ -230,6 +230,7 @@ final class PotBooster {
             if (bonus > 0) {
                 g = (float) Math.min(growth + bonus * period, required);
                 pot.updateGrowthTime(g);
+                flowerTicks = SourceCredit.agricarnationTicks(g - growth, flowerShare, bonus);
                 if (debug) {
                     GrowthAccelerators.LOG.info(LOG_PREFIX + "{}: {} accelerator(s), {} agricarnation(s), {} lamp(s), growth {} -> {} of {}",
                             pos, accel, paid, lit, Math.round(growth), Math.round(g), required);
@@ -237,31 +238,23 @@ final class PotBooster {
             }
         }
 
-        // ---- Source for Agronomic Sourcelinks, from the stages grown since last time ----
-        int stagesTotal = AcceleratorConfig.STAGES.get();
-        int stage = stageOf(g, required, stagesTotal);
+        // ---- Source for Agronomic Sourcelinks, for the growth since last time ----
+        // Growth the Agricarnations paid for earns none unless agricarnationGivesSource is on (see AgricarnationGrowth).
         if (ars && before != null) {
-            Integer last = lastStage.get(key);
-            int prev = last == null ? stage : last;
-            int stages, trees = 0;
-            if (g < before) { // harvested since last time (and maybe regrowing)
-                if (prev < stagesTotal) trees++;
-                stages = (stagesTotal - prev) + stage;
-            } else {
-                stages = Math.max(0, stage - prev);
-                if (stage == stagesTotal && prev < stagesTotal) trees++;
-            }
-            if (pot.getSeedItem().is(ItemTags.SAPLINGS)) {
-                int amount = AcceleratorConfig.SOURCE_PER_TREE.get();
-                for (int i = 0; i < trees; i++) ArsCompat.addSource(level, amount, pos);
-                if (debug && trees > 0) GrowthAccelerators.LOG.info(LOG_PREFIX + "{}: {} tree(s) grown -> Source event", pos, trees);
-            } else {
-                int amount = AcceleratorConfig.SOURCE_PER_STAGE.get();
-                for (int i = 0; i < stages; i++) ArsCompat.addSource(level, amount, pos);
-                if (debug && stages > 0) GrowthAccelerators.LOG.info(LOG_PREFIX + "{}: {} stage(s) grown -> Source events", pos, stages);
+            boolean sapling = pot.getSeedItem().is(ItemTags.SAPLINGS);
+            double grown = SourceCredit.grown(before, g, required);
+            double eligible = AcceleratorConfig.AGRICARNATION_SOURCE.get() ? grown : Math.max(0, grown - flowerTicks);
+            double[] r = SourceCredit.add(sourceCredit.getOrDefault(key, 0.0), eligible, required,
+                    sapling ? 1 : AcceleratorConfig.STAGES.get());
+            int units = (int) r[0];
+            sourceCredit.put(key, r[1]);
+            int amount = sapling ? AcceleratorConfig.SOURCE_PER_TREE.get() : AcceleratorConfig.SOURCE_PER_STAGE.get();
+            for (int i = 0; i < units; i++) ArsCompat.addSource(level, amount, pos);
+            if (debug && (units > 0 || flowerTicks > 0)) {
+                GrowthAccelerators.LOG.info(LOG_PREFIX + "{}: grew {} ticks ({} paid by Agricarnations) -> {} {} Source event(s)",
+                        pos, Math.round(grown), Math.round(flowerTicks), units, sapling ? "tree" : "stage");
             }
         }
         lastGrowth.put(key, g);
-        lastStage.put(key, stage);
     }
 }
