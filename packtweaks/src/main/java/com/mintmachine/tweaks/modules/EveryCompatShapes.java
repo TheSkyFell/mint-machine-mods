@@ -86,7 +86,7 @@ public final class EveryCompatShapes implements RecipeModule {
                             "pattern", strings("B", "S", "B"), "key", Json.obj("B", key.get(k), "S", Json.obj("tag", "c:rods/wooden")),
                             "result", Json.result(j.get("result"))))));
                     louveredReshaped++;
-                } else if (key.size() == 2 && p.size() == 3 && isSlabStickSlab(key, p)) {
+                } else if (key.size() == 2 && isSlabStickSlab(key, p)) {
                     louveredReady++;
                 } else {
                     unknown.add(id);
@@ -99,8 +99,13 @@ public final class EveryCompatShapes implements RecipeModule {
         String line = paths + " plank paths (" + pathsReady + " already two slabs, " + pathsUpright + " turned upright, " +
                 pathsReshaped + " reshaped from one slab), " + louvered + " louvered shutters (" + louveredReady +
                 " already slab-stick-slab, " + louveredReshaped + " reshaped)";
-        if (!unknown.isEmpty()) line += "; " + unknown.size() + " left alone (shape not recognised), e.g. " +
-                unknown.subList(0, Math.min(5, unknown.size()));
+        if (!unknown.isEmpty()) {
+            String first = unknown.get(0);
+            String json = String.valueOf(recipes.get(first));
+            if (json.length() > 700) json = json.substring(0, 700) + "...";
+            line += "; " + unknown.size() + " left alone (shape not recognised), e.g. " +
+                    unknown.subList(0, Math.min(5, unknown.size())) + "; " + first + " is " + json;
+        }
         return line;
     }
 
@@ -109,12 +114,16 @@ public final class EveryCompatShapes implements RecipeModule {
         return upright ? strings(k, k) : strings(k + k);
     }
 
-    /** Pattern B, S, B where S is the wooden rods tag. */
-    private static boolean isSlabStickSlab(JsonObject key, JsonArray p) {
+    /**
+     * Pattern B, S, B: one column, the same key top and bottom and another in the middle. The middle ingredient isn't
+     * checked: it's whatever Every Compat made of Macaw's stick (the {@code c:rods/wooden} tag in the pack's file).
+     */
+    static boolean isSlabStickSlab(JsonObject key, JsonArray p) {
+        if (p.size() != 3) return false;
+        for (JsonElement row : p) if (!row.isJsonPrimitive()) return false;
         String top = p.get(0).getAsString(), mid = p.get(1).getAsString(), bottom = p.get(2).getAsString();
         if (top.length() != 1 || mid.length() != 1 || !top.equals(bottom) || top.equals(mid)) return false;
-        JsonElement stick = key.get(mid);
-        return stick != null && stick.isJsonObject() && "c:rods/wooden".equals(Json.str(stick.getAsJsonObject(), "tag"));
+        return key.has(top) && key.has(mid);
     }
 
     private static JsonArray strings(String... s) {

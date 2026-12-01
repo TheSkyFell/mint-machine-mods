@@ -86,4 +86,17 @@ class EveryCompatShapesTest {
         assertTrue(path.has("neoforge:conditions"));
         assertEquals(JsonParser.parseString("[\"B\",\"S\",\"B\"]"), s.get("everycomp:mcw/quark/azalea_louvered_shutter").get("pattern"));
     }
+
+    @Test
+    void slabStickSlabWhateverTheStickBecame() {
+        Set_ s = new Set_();
+        s.add("everycomp:mcw/x/y_louvered_shutter", json("{'type':'minecraft:crafting_shaped','pattern':['B','S','B'],"
+                + "'key':{'B':{'item':'x:y_slab'},'S':[{'item':'minecraft:stick'}]},'result':{'id':'everycomp:mcw/x/y_louvered_shutter','count':3}}"));
+        assertEquals("0 plank paths (0 already two slabs, 0 turned upright, 0 reshaped from one slab), 1 louvered shutters (1 already slab-stick-slab, 0 reshaped)",
+                new EveryCompatShapes().run(s));
+        s.add("everycomp:mcw/x/z_louvered_shutter", json("{'type':'minecraft:crafting_shaped','pattern':['BSB'],"
+                + "'key':{'B':{'item':'x:z_slab'},'S':{'item':'minecraft:stick'}},'result':{'id':'everycomp:mcw/x/z_louvered_shutter','count':3}}"));
+        String line = new EveryCompatShapes().run(s);
+        assertTrue(line.contains("1 left alone") && line.contains("everycomp:mcw/x/z_louvered_shutter is {"), line);
+    }
 }
