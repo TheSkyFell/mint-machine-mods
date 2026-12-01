@@ -1,5 +1,7 @@
 package dev.ryanhcode.sable.sublevel;
 
+import java.util.UUID;
+
 import dev.ryanhcode.sable.companion.math.Pose3d;
 import dev.ryanhcode.sable.sublevel.plot.LevelPlot;
 import net.minecraft.world.level.Level;
@@ -15,6 +17,14 @@ public abstract class SubLevel {
     }
 
     public Pose3d logicalPose() {
+        throw new AssertionError("stub");
+    }
+
+    public boolean isRemoved() {
+        throw new AssertionError("stub");
+    }
+
+    public UUID getUniqueId() {
         throw new AssertionError("stub");
     }
 }

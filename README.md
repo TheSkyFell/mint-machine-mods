@@ -41,6 +41,7 @@ Companion mods for the **Create: Mint & Machine** modpack (NeoForge 1.21.1). The
 - **Realms:** the portals to the pack's Deep Ocean (Copper Casing frame, Ocean Key) and Sky Islands (Brass Casing frame, Sky Key), made with BBL Portals.
   - The first trip builds the portal on the other side and pairs the two: on a raft at the Deep Ocean's surface, on the island below or the nearest Sky Island (found from the dimension's `site_distance` density function), on the ground or a raft in the Overworld.
   - With AeroPortals, airships and submarines go through these portals and the Steamworks Realm portal (Create: Dimension) with their crew, and come out in front of the paired portal.
+  - A player standing on a ship who reaches the portal before the ship does no longer goes alone: their own trip is stopped and the ship is sent through with everyone on it (1.0.1).
   - The Homeward Compass takes a player from the Deep Ocean, Sky Islands or Steamworks Realm back to where they left from (saved on each trip out; survives death).
   - Cataclysm's Deeplings and Coral Golem don't spawn naturally in the five shallow ocean biomes outside the Deep Ocean.
   - The keys and the compass are still KubeJS items (`kubejs:ocean_key`, `kubejs:sky_key`, `kubejs:homeward_compass`). BBL Portals, AeroPortals and Create: Dimension are optional.

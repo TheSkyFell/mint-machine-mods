@@ -40,12 +40,21 @@ final class ShipPortals implements AeroPortalType {
         this.portalId = portalId;
     }
 
+    /** The portal types this mod registered, for {@link ShipRiders}. */
+    static final java.util.List<ShipPortals> REGISTERED = new java.util.ArrayList<>();
+
     static void register() {
-        if (ModList.get().isLoaded("portals")) AeroPortalsApi.registerPortal(new ShipPortals("mintmachine:portals", Realm.PORTAL));
-        if (ModList.get().isLoaded("create_dimension")) AeroPortalsApi.registerPortal(new ShipPortals("mintmachine:steamworks", Realm.STEAMWORKS_PORTAL));
+        if (ModList.get().isLoaded("portals")) add(new ShipPortals("mintmachine:portals", Realm.PORTAL));
+        if (ModList.get().isLoaded("create_dimension")) add(new ShipPortals("mintmachine:steamworks", Realm.STEAMWORKS_PORTAL));
+        ShipRiders.register();
     }
 
-    private Block portal() {
+    private static void add(ShipPortals type) {
+        AeroPortalsApi.registerPortal(type);
+        REGISTERED.add(type);
+    }
+
+    Block portal() {
         return PortalShapes.block(portalId);
     }
 
