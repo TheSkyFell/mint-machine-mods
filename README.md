@@ -15,6 +15,8 @@ Companion mods for the **Create: Mint & Machine** modpack (NeoForge 1.21.1). The
 | `claimward` | Thaumaturge OPAC Compat (was Claim Ward) | `claimward` | `claimward-server.toml` |
 | `magic` | Create: Mint & Machine - Magic Balance | `mintmachine_magic` | none yet |
 | `botaniaars` | Botania & Ars Nouveau Balance | `botania_ars_balance` | `config/botania_ars_balance-common.toml` |
+| `packtweaks` | Create: Mint & Machine - Pack Tweaks | `mintmachine_tweaks` | data files: `mintmachine_tweaks/recipe_edits/`, `mintmachine_tweaks/tag_edits/` (data), `mintmachine_tweaks/tooltips/` (assets) |
+| `tooltipfixes` | Tooltip Thread Fixes | `tooltip_thread_fixes` | none |
 
 - **Economy:**
   - Villagers and wandering traders trade in Create: Numismatics coins.
@@ -30,6 +32,11 @@ Companion mods for the **Create: Mint & Machine** modpack (NeoForge 1.21.1). The
   - The Volcanic Sourcelink waits after each fuel item, for longer the more Source it gave: by default a quarter of the time a Botania Endoflame takes to burn the same fuel (a coal every 10 s, a lava bucket every ~2 minutes). Each item is still worth the same; `volcanicSpeedVsEndoflame` sets the pace, 0 turns it off. The wait is saved with the block. Items eaten from several stacks or pedestals at once add their waits together (1.0.1).
   - The Mycelial Sourcelink keeps half of each food's Source (`mycelialSourceShare`) and, after each food, waits as long as a Botania Gourmaryllis would take to make the same power from the same food (`mycelialSpeedVsGourmaryllis`; steak ~3.5 s, bread or a carrot ~2.7 s). Ars alone eats one food every 2 s from every stack and pedestal (1.1.0).
   - The Vitalic Sourcelink pays nothing for a while after each payout: (6 ticks per Source paid) / `vitalicSpeedVsEndoflame`, 15 s after a death by default, so one sourcelink earns at most ~800 Source a minute however fast a mob farm runs (1.1.0).
+- **Pack Tweaks:** the pack's recipe, tag and tooltip tweaks, read from data files instead of KubeJS scripts.
+  - Recipe edit files remove recipes and swap inputs or outputs before the game reads them; Java modules do the pack's recipe scans on the same pass.
+  - Tag edit files add to any registry's tags as they load (`"@mod"` means every entry of a mod; `add_by_name` matches item names across listed mods; `min_members` drops small groups). Used for the food groups Almost Unified merges and the creative tabs JEI skips.
+  - Puts Create Stuff 'N Additions' uncraftable items in `c:hidden_from_recipe_viewers`, adds the Chipped and Rechiseled workbenches back to JEI, gives Cataclysm's Ring of Grudged its bonus in the shared Curios ring slot, and adds gray tooltip lines from tooltip files (client).
+- **Tooltip Thread Fixes** (client only): stops the creative-search crashes caused by mods whose tooltip code isn't safe the first time two threads run it (Applied Botanical Machinery, Create: Simulated, Curios with Relics, Botania Revived), by running each first use ahead of time on the main thread. Every mod is optional.
 - **Magic Balance:** the pack's own magic choices (planned: Hephaestus Forge values and tooltips for other schools' items, the magic link recipes). Empty for now.
 - **Growth Accelerators:**
   - Mystical Agriculture Growth Accelerators and Botania Agricarnations speed up Botany Pots.
