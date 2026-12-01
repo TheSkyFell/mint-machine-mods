@@ -118,4 +118,27 @@ class RecipeEditsTest {
         assertEquals(1, RecipeJson.replaceInput(r, "#c:chests/wooden", JsonParser.parseString("\"#kubejs:chests\"")));
         assertEquals("kubejs:chests", r.getAsJsonObject("key").getAsJsonObject("C").get("tag").getAsString());
     }
+
+    @Test
+    void swapsCarryTheOldConditionsAndPatchesSetKeys() {
+        Map<String, JsonElement> recipes = new LinkedHashMap<>();
+        recipes.put("ma:essence/x", json("{'neoforge:conditions':[{'type':'ma:crop_enabled','crop':'x'}],'type':'minecraft:crafting_shaped'}"));
+        recipes.put("uf:mixing/diamond", json("{'type':'create:mixing','results':[{'id':'minecraft:diamond'}]}"));
+        RecipeEdits.EditFile f = RecipeEdits.parse("t:t", json("{'swap':[{'old':'ma:essence/x','recipes':{'k:a':{'type':'create:mixing'},'k:b':{'neoforge:conditions':[{'type':'neoforge:mod_loaded','modid':'create'}],'type':'c:d'}}},"
+                + "{'old':'ma:missing','id':'k:c','recipe':{'type':'x'}}],"
+                + "'patch':[{'filter':{'mod':'uf','output':'minecraft:diamond','type':'create:mixing'},'set':{'heat_requirement':'superheated'}}]}"));
+        RecipeEdits.Result res = RecipeEdits.apply(recipes, Function.identity(), List.of(f), m -> true);
+        assertFalse(recipes.containsKey("ma:essence/x"));
+        assertEquals(List.of("ma:missing"), res.swapsSkipped);
+        assertEquals(1, res.pendingAdds.get("k:a").getAsJsonArray("neoforge:conditions").size());
+        assertEquals(2, res.pendingAdds.get("k:b").getAsJsonArray("neoforge:conditions").size());
+        assertEquals("superheated", recipes.get("uf:mixing/diamond").getAsJsonObject().get("heat_requirement").getAsString());
+    }
+
+    @Test
+    void fluidsSwapButItemsDont() {
+        JsonObject r = json("{'type':'x','ingredients':[{'item':'h:beer'},{'fluid':'h:beer','amount':250}],'results':[{'id':'h:beer','amount':100}]}");
+        assertEquals(2, RecipeJson.replaceFluid(r, "h:beer", "b:beer"));
+        assertEquals("h:beer", r.getAsJsonArray("ingredients").get(0).getAsJsonObject().get("item").getAsString());
+    }
 }

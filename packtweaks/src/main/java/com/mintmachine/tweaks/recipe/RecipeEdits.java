@@ -27,7 +27,7 @@ import com.google.gson.JsonObject;
  *   "replace_fluid":  [ {"filter": {...}, "from": "a:x", "to": "a:y"} ],    // fluid ids, not items
  *   "patch": [ {"filter": {...}, "set": {"heat_requirement": "superheated"}} ],  // top-level keys set on each match
  *   "swap":  [ {"old": "a:b", "id": "c:d", "recipe": {...}} ]   // only if a:b is there: a:b goes, c:d comes in,
- * }                                                             // with a:b's own neoforge:conditions
+ * }                    // with a:b's own neoforge:conditions; "recipes": {"c:d": {...}, "c:e": {...}} brings in several
  * </pre>
  * Filters are written like KubeJS's (see {@link RecipeFilter}). The edits run on the recipes' JSON before the game
  * reads them, so a removed recipe is never read at all. Recipes that a mod adds in code (not from JSON, such as
@@ -41,7 +41,7 @@ public final class RecipeEdits {
 
     public record Patch(RecipeFilter filter, JsonObject set) {}
 
-    public record Swap(String old, String id, JsonObject recipe) {}
+    public record Swap(String old, Map<String, JsonObject> recipes) {}
 
     public record EditFile(String name, List<String> requiredMods, RecipeFilter remove, List<Replace> replaceInput,
                            List<Replace> replaceOutput, List<Replace> replaceFluid, List<Patch> patch, List<Swap> swap) {}
@@ -92,7 +92,10 @@ public final class RecipeEdits {
         List<Swap> swaps = new ArrayList<>();
         if (o.has("swap")) for (JsonElement x : o.getAsJsonArray("swap")) {
             JsonObject w = x.getAsJsonObject();
-            swaps.add(new Swap(w.get("old").getAsString(), w.get("id").getAsString(), w.getAsJsonObject("recipe")));
+            Map<String, JsonObject> in = new LinkedHashMap<>();
+            if (w.has("recipes")) for (Map.Entry<String, JsonElement> r : w.getAsJsonObject("recipes").entrySet()) in.put(r.getKey(), r.getValue().getAsJsonObject());
+            if (w.has("id")) in.put(w.get("id").getAsString(), w.getAsJsonObject("recipe"));
+            swaps.add(new Swap(w.get("old").getAsString(), in));
         }
         return new EditFile(name, mods, remove, replaces(o.get("replace_input")), replaces(o.get("replace_output")),
                 replaces(o.get("replace_fluid")), patches, swaps);
@@ -141,19 +144,21 @@ public final class RecipeEdits {
                     result.swapsSkipped.add(w.old());
                     continue;
                 }
-                JsonObject fresh = w.recipe().deepCopy();
                 JsonElement conds = old.getAsJsonObject().get(Conditions.KEY);
-                if (conds != null && conds.isJsonArray()) {
-                    com.google.gson.JsonArray all = conds.getAsJsonArray().deepCopy();
-                    JsonElement own = fresh.remove(Conditions.KEY);
-                    if (own != null && own.isJsonArray()) all.addAll(own.getAsJsonArray());
-                    JsonObject ordered = new JsonObject();
-                    ordered.add(Conditions.KEY, all);
-                    for (Map.Entry<String, JsonElement> e : fresh.entrySet()) ordered.add(e.getKey(), e.getValue());
-                    fresh = ordered;
+                for (Map.Entry<String, JsonObject> in : w.recipes().entrySet()) {
+                    JsonObject fresh = in.getValue().deepCopy();
+                    if (conds != null && conds.isJsonArray()) {
+                        com.google.gson.JsonArray all = conds.getAsJsonArray().deepCopy();
+                        JsonElement own = fresh.remove(Conditions.KEY);
+                        if (own != null && own.isJsonArray()) all.addAll(own.getAsJsonArray());
+                        JsonObject ordered = new JsonObject();
+                        ordered.add(Conditions.KEY, all);
+                        for (Map.Entry<String, JsonElement> e : fresh.entrySet()) ordered.add(e.getKey(), e.getValue());
+                        fresh = ordered;
+                    }
+                    result.pendingAdds.put(in.getKey(), fresh);
                 }
                 recipes.remove(oldKey);
-                result.pendingAdds.put(w.id(), fresh);
                 result.changedByFile.merge(f.name(), 1, Integer::sum);
             }
         }
