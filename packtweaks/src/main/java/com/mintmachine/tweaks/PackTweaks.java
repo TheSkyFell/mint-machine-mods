@@ -4,6 +4,12 @@ import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
 
+import com.mintmachine.tweaks.modules.BeltGrinderCopies;
+import com.mintmachine.tweaks.modules.CreateSaCleanup;
+import com.mintmachine.tweaks.modules.EveryCompatShapes;
+import com.mintmachine.tweaks.modules.LetsDoCreate;
+import com.mintmachine.tweaks.recipe.RecipePass;
+
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 
@@ -18,5 +24,11 @@ public final class PackTweaks {
     public static final String MOD_ID = "mintmachine_tweaks";
     public static final Logger LOG = LogUtils.getLogger();
 
-    public PackTweaks(IEventBus modBus) {}
+    public PackTweaks(IEventBus modBus) {
+        // In the order the pack's KubeJS scripts ran (by file name), after the recipe edit files
+        RecipePass.MODULES.add(new CreateSaCleanup());
+        RecipePass.MODULES.add(new LetsDoCreate());
+        RecipePass.MODULES.add(new BeltGrinderCopies());
+        RecipePass.MODULES.add(new EveryCompatShapes());
+    }
 }

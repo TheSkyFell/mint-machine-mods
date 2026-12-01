@@ -19,6 +19,9 @@ public interface RecipeSet {
 
     boolean modLoaded(String modId);
 
+    /** An item tag's members, read from the datapacks' tag files (tags aren't loaded yet). */
+    java.util.Set<String> itemTag(String tag);
+
     /** Whether the recipe's own neoforge:conditions (mod_loaded, item_exists, and/or/not, true/false) pass. */
     boolean conditionsMet(JsonObject json);
 }

@@ -42,13 +42,17 @@ public final class RecipePass {
     public static void beforeRead(Object manager, Map<ResourceLocation, JsonElement> recipes, ResourceManager resources) {
         long start = System.nanoTime();
         List<RecipeEdits.EditFile> files = loadEditFiles(resources);
+        TagFiles tags = new TagFiles(resources);
+        RecipeFilter.TAGS = tags::items;
         RecipeEdits.Result result = RecipeEdits.apply(recipes, ResourceLocation::toString, files, RecipePass::modLoaded);
+        result.pendingAdds.forEach((id, json) -> recipes.put(ResourceLocation.parse(id), json));
+        if (!result.swapsSkipped.isEmpty()) PackTweaks.LOG.info("[Pack Tweaks] swaps left alone (recipe not there): {}", result.swapsSkipped);
         PENDING.put(manager, result);
         int removed = result.removedByFile.values().stream().mapToInt(Integer::intValue).sum();
         int changed = result.changedByFile.values().stream().mapToInt(Integer::intValue).sum();
         PackTweaks.LOG.info("[Pack Tweaks] {} recipe edit file(s): {} recipe(s) removed {}, {} changed {}", files.size(),
                 removed, result.removedByFile, changed, result.changedByFile);
-        GameRecipeSet set = new GameRecipeSet(recipes);
+        GameRecipeSet set = new GameRecipeSet(recipes, tags);
         for (RecipeModule m : MODULES) {
             long t = System.nanoTime();
             try {
@@ -126,9 +130,15 @@ public final class RecipePass {
     /** The JSON map as the modules see it. */
     private static final class GameRecipeSet implements RecipeSet {
         private final Map<ResourceLocation, JsonElement> map;
+        private final TagFiles tags;
 
-        GameRecipeSet(Map<ResourceLocation, JsonElement> map) {
+        GameRecipeSet(Map<ResourceLocation, JsonElement> map, TagFiles tags) {
             this.map = map;
+            this.tags = tags;
+        }
+
+        public java.util.Set<String> itemTag(String tag) {
+            return tags.items(tag);
         }
 
         public Iterable<Map.Entry<String, JsonObject>> all() {

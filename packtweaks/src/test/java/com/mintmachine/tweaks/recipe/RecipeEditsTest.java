@@ -29,6 +29,7 @@ class RecipeEditsTest {
     @Test
     void readsInputsAndOutputs() {
         assertEquals(Set.of("minecraft:chest"), RecipeJson.inputs(json(SHAPED)));
+        assertEquals(Set.of("tfmg:silicon_ingot", "#c:sand"), RecipeJson.inputs(json(CREATE)));
         assertEquals(Set.of("a:box"), RecipeJson.outputs(json(SHAPED)));
         assertEquals(Set.of("tfmg:silicon_ingot"), RecipeJson.outputs(json(CREATE))); // the fluid result is skipped
         assertEquals(Set.of("x:gem"), RecipeJson.outputs(json(ARS)));
@@ -51,7 +52,7 @@ class RecipeEditsTest {
         JsonObject c = json(CREATE);
         assertEquals(1, RecipeJson.replaceOutput(c, "tfmg:silicon_ingot", "ae2:silicon"));
         assertEquals(Set.of("ae2:silicon"), RecipeJson.outputs(c));
-        assertEquals(Set.of("tfmg:silicon_ingot"), RecipeJson.inputs(c)); // inputs untouched
+        assertEquals(Set.of("tfmg:silicon_ingot", "#c:sand"), RecipeJson.inputs(c)); // inputs untouched
     }
 
     @Test
@@ -107,5 +108,14 @@ class RecipeEditsTest {
         assertFalse(Conditions.met(r, m -> false, i -> false));
         assertFalse(Conditions.met(r, m -> true, i -> true));
         assertTrue(Conditions.met(json("{}"), m -> false, i -> false));
+    }
+
+    @Test
+    void tagIngredientsCanBeSwappedToo() {
+        JsonObject r = json("{'type':'minecraft:crafting_shaped','pattern':['C'],'key':{'C':{'tag':'c:chests/wooden'}},'result':{'id':'a:b'}}");
+        assertTrue(RecipeJson.inputs(r).contains("#c:chests/wooden"));
+        assertTrue(RecipeFilter.parse(json("{'input':'#c:chests/wooden'}")).test(RecipeFilter.of("a:b", r)));
+        assertEquals(1, RecipeJson.replaceInput(r, "#c:chests/wooden", JsonParser.parseString("\"#kubejs:chests\"")));
+        assertEquals("kubejs:chests", r.getAsJsonObject("key").getAsJsonObject("C").get("tag").getAsString());
     }
 }

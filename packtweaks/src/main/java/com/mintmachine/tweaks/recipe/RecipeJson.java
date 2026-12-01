@@ -49,7 +49,10 @@ public final class RecipeJson {
         }
     }
 
-    /** Item ids the recipe's ingredients name directly (tags aren't expanded: they aren't loaded yet). */
+    /**
+     * Item ids the recipe's ingredients name directly, and the tags they name as {@code #tag} (tags aren't expanded:
+     * they aren't loaded yet).
+     */
     public static Set<String> inputs(JsonObject recipe) {
         Set<String> in = new LinkedHashSet<>();
         for (Map.Entry<String, JsonElement> e : recipe.entrySet()) {
@@ -66,15 +69,18 @@ public final class RecipeJson {
             JsonObject o = e.getAsJsonObject();
             String item = string(o, "item");
             if (item != null) in.add(item);
+            String tag = string(o, "tag");
+            if (tag != null) in.add("#" + tag);
             for (Map.Entry<String, JsonElement> x : o.entrySet()) {
-                if (!x.getKey().equals("item")) collectInputs(x.getValue(), in);
+                if (!x.getKey().equals("item") && !x.getKey().equals("tag")) collectInputs(x.getValue(), in);
             }
         }
     }
 
     /**
-     * Swaps every ingredient that names {@code from} for {@code to} (an item id, a {@code #tag}, or a list of item ids
-     * and tags), outside the results. Returns how many were swapped.
+     * Swaps every ingredient that names {@code from} (an item id, or a {@code #tag} for ingredients that name that tag)
+     * for {@code to} (an item id, a {@code #tag}, or a list of item ids and tags), outside the results. Returns how many
+     * were swapped.
      */
     public static int replaceInput(JsonObject recipe, String from, JsonElement to) {
         int n = 0;
@@ -117,7 +123,9 @@ public final class RecipeJson {
     }
 
     private static boolean isItem(JsonElement e, String id) {
-        return e.isJsonObject() && id.equals(string(e.getAsJsonObject(), "item"));
+        if (!e.isJsonObject()) return false;
+        if (id.startsWith("#")) return id.substring(1).equals(string(e.getAsJsonObject(), "tag"));
+        return id.equals(string(e.getAsJsonObject(), "item"));
     }
 
     /** The ingredient {@code old} with its item swapped for {@code to}; other keys (a count, say) are kept when possible. */
@@ -126,6 +134,7 @@ public final class RecipeJson {
         if (old.size() == 1 || !value.isJsonObject()) return value;
         JsonObject copy = old.deepCopy();
         copy.remove("item");
+        copy.remove("tag");
         for (Map.Entry<String, JsonElement> e : value.getAsJsonObject().entrySet()) copy.add(e.getKey(), e.getValue());
         return copy;
     }
@@ -185,6 +194,32 @@ public final class RecipeJson {
                     o.addProperty(k, to);
                     n++;
                 }
+            }
+        }
+        return n;
+    }
+
+    /**
+     * Swaps the fluid {@code from} for {@code to} wherever a fluid is named: {@code "fluid": "..."} values, and the id of
+     * a fluid stack ({@code "id"} next to an {@code "amount"}). Item ids are left alone, even when an item shares the
+     * fluid's id. Returns how many were swapped.
+     */
+    public static int replaceFluid(JsonElement e, String from, String to) {
+        int n = 0;
+        if (e.isJsonArray()) {
+            for (JsonElement x : e.getAsJsonArray()) n += replaceFluid(x, from, to);
+        } else if (e.isJsonObject()) {
+            JsonObject o = e.getAsJsonObject();
+            if (from.equals(string(o, "fluid"))) {
+                o.addProperty("fluid", to);
+                n++;
+            }
+            if (o.has("amount") && from.equals(string(o, "id"))) {
+                o.addProperty("id", to);
+                n++;
+            }
+            for (Map.Entry<String, JsonElement> x : o.entrySet()) {
+                if (x.getValue().isJsonArray() || x.getValue().isJsonObject()) n += replaceFluid(x.getValue(), from, to);
             }
         }
         return n;

@@ -12,8 +12,10 @@ import com.google.gson.JsonObject;
 
 /**
  * A recipe filter written the way KubeJS's recipe filters are: an object matches when all its keys match, a list when
- * any of its entries does. Keys: {@code id}, {@code type}, {@code mod} (the recipe id's namespace), {@code input} and
- * {@code output} (an item id), and {@code not} (a filter or list of filters that must not match). Plain Java (Gson
+ * any of its entries does. Keys: {@code id}, {@code id_pattern} (a regular expression found in the id), {@code type},
+ * {@code mod} (the recipe id's namespace), {@code input} (an item id, or a {@code #tag} an ingredient names),
+ * {@code output} (an item id, or a {@code #tag} whose members a result is one of), and {@code not} (a filter or list of
+ * filters that must not match). Plain Java (Gson
  * only), so it can be tested without the game.
  */
 public abstract class RecipeFilter {
@@ -33,6 +35,12 @@ public abstract class RecipeFilter {
             return c < 0 ? "minecraft" : id.substring(0, c);
         }
     }
+
+    /**
+     * Item tag members for {@code "output": "#tag"} filters, read from the datapacks' tag files (the game hasn't loaded
+     * tags when recipes are edited). Set by the recipe pass; empty otherwise.
+     */
+    public static volatile java.util.function.Function<String, Set<String>> TAGS = t -> Set.of();
 
     public abstract boolean test(Recipe r);
 
@@ -60,6 +68,7 @@ public abstract class RecipeFilter {
                 case "mod" -> all.add(new Key("mod", v, Recipe::mod));
                 case "input" -> all.add(new Has("input", v, false));
                 case "output" -> all.add(new Has("output", v, true));
+                case "id_pattern" -> all.add(new Pattern(v));
                 case "not" -> all.add(new Not(parse(k.getValue())));
                 default -> throw new IllegalArgumentException("unknown recipe filter key '" + k.getKey() + "'");
             }
@@ -127,17 +136,36 @@ public abstract class RecipeFilter {
 
         Has(String name, String item, boolean output) {
             if (item == null) throw new IllegalArgumentException("'" + name + "' needs an item id");
-            if (item.startsWith("#")) throw new IllegalArgumentException("'" + name + "' takes an item, not a tag: " + item);
             this.name = name;
             this.item = item;
             this.output = output;
         }
 
-        public boolean test(Recipe r) { return (output ? r.outputs() : r.inputs()).contains(item); }
+        public boolean test(Recipe r) {
+            if (output && item.startsWith("#")) {
+                Set<String> members = TAGS.apply(item.substring(1));
+                for (String o : r.outputs()) if (members.contains(o)) return true;
+                return false;
+            }
+            return (output ? r.outputs() : r.inputs()).contains(item);
+        }
 
         public boolean usesOutputs() { return output; }
 
         public String toString() { return name + "=" + item; }
+    }
+
+    private static final class Pattern extends RecipeFilter {
+        final java.util.regex.Pattern p;
+
+        Pattern(String regex) {
+            if (regex == null) throw new IllegalArgumentException("'id_pattern' needs a regular expression");
+            p = java.util.regex.Pattern.compile(regex);
+        }
+
+        public boolean test(Recipe r) { return p.matcher(r.id()).find(); }
+
+        public boolean usesOutputs() { return false; }
     }
 
     private static final class Not extends RecipeFilter {
