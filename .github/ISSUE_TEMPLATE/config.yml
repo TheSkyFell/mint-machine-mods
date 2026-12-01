@@ -3,6 +3,9 @@ contact_links:
   - name: "Create: Mint & Machine - Economy"
     url: https://github.com/TheSkyFell/mintmachine-economy/issues/new/choose
     about: This mod has its own repository now. Report it there.
+  - name: "Create: Mint & Machine - Combat Rebalance"
+    url: https://github.com/TheSkyFell/mintmachine-combat/issues/new/choose
+    about: This mod has its own repository now. Report it there.
   - name: "Botany Pots: Growth Accelerators"
     url: https://github.com/TheSkyFell/botanypots-accelerators/issues/new/choose
     about: This mod has its own repository now. Report it there.
@@ -24,8 +27,14 @@ contact_links:
   - name: "Thaumaturge OPAC Compat (was Claim Ward)"
     url: https://github.com/TheSkyFell/claimward/issues/new/choose
     about: This mod has its own repository now. Report it there.
+  - name: "Create: Mint & Machine - Magic Balance"
+    url: https://github.com/TheSkyFell/mintmachine-magic/issues/new/choose
+    about: This mod has its own repository now. Report it there.
   - name: "Botania & Ars Nouveau Balance"
     url: https://github.com/TheSkyFell/botania-ars-balance/issues/new/choose
+    about: This mod has its own repository now. Report it there.
+  - name: "Create: Mint & Machine - Pack Tweaks"
+    url: https://github.com/TheSkyFell/mintmachine-tweaks/issues/new/choose
     about: This mod has its own repository now. Report it there.
   - name: "Tooltip Thread Fixes"
     url: https://github.com/TheSkyFell/tooltip-thread-fixes/issues/new/choose

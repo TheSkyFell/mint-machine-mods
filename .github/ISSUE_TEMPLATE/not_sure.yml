@@ -1,0 +1,31 @@
+name: Not sure which mod
+description: A problem you can't place in one of the mods listed below. It will be moved to the right repository.
+labels: [triage]
+body:
+  - type: input
+    id: guess
+    attributes:
+      label: Which mod do you think it is? (optional)
+  - type: input
+    id: pack_version
+    attributes:
+      label: Modpack version, or your mod list
+  - type: dropdown
+    id: side
+    attributes:
+      label: Single player or server?
+      options:
+        - Single player
+        - Dedicated server
+        - LAN / open to LAN
+  - type: textarea
+    id: what_happened
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Log or crash report
+      description: Paste a link (mclo.gs, a gist) to logs/latest.log or the file in crash-reports/. Server problems need the server's log.
