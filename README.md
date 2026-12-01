@@ -13,7 +13,7 @@ Companion mods for the **Create: Mint & Machine** modpack (NeoForge 1.21.1). The
 | `aerofixes` | Create: Mint & Machine - Aeronautics Fixes | `mintmachine_aerofixes` | `config/mintmachine_aerofixes-common.toml` |
 | `xaerocurios` | Xaero's Map Item Curios Compat | `xaero_map_item_curios` | none (the item is chosen in Xaero's own settings) |
 | `claimward` | Thaumaturge OPAC Compat (was Claim Ward) | `claimward` | `claimward-server.toml` |
-| `magic` | Create: Mint & Machine - Magic Balance | `mintmachine_magic` | none yet |
+| `magic` | Create: Mint & Machine - Magic Balance | `mintmachine_magic` | `config/mintmachine_magic/forge_essences.json`, `config/mintmachine_magic/twilight_portal.json` |
 | `botaniaars` | Botania & Ars Nouveau Balance | `botania_ars_balance` | `config/botania_ars_balance-common.toml` |
 | `packtweaks` | Create: Mint & Machine - Pack Tweaks | `mintmachine_tweaks` | data files: `mintmachine_tweaks/recipe_edits/`, `mintmachine_tweaks/tag_edits/` (data), `mintmachine_tweaks/tooltips/` (assets) |
 | `tooltipfixes` | Tooltip Thread Fixes | `tooltip_thread_fixes` | none |
@@ -45,7 +45,7 @@ Companion mods for the **Create: Mint & Machine** modpack (NeoForge 1.21.1). The
   - The Homeward Compass takes a player from the Deep Ocean, Sky Islands or Steamworks Realm back to where they left from (saved on each trip out; survives death).
   - Cataclysm's Deeplings and Coral Golem don't spawn naturally in the five shallow ocean biomes outside the Deep Ocean.
   - The keys and the compass are still KubeJS items (`kubejs:ocean_key`, `kubejs:sky_key`, `kubejs:homeward_compass`). BBL Portals, AeroPortals and Create: Dimension are optional.
-- **Magic Balance:** the pack's own magic choices (planned: Hephaestus Forge values and tooltips for other schools' items, the magic link recipes). Empty for now.
+- **Magic Balance:** the pack's own magic choices: Hephaestus Forge values and tooltips for other schools' items, the recipes linking Forbidden & Arcanus and Thaumaturge to Botania, Create and Ars Nouveau, and (1.2.0) a harder Twilight Forest portal: besides Twilight Forest's own rules (the pack's tag files make the key a Twilight Key and the rim plants late Botania flowers), at least 4 different flowers on the rim and 1,000,000 mana from Mana Pools within 8 blocks, taken when it lights. Short of either, the key stays in the water and the thrower is told what's missing.
 - **Growth Accelerators:**
   - Mystical Agriculture Growth Accelerators and Botania Agricarnations speed up Botany Pots.
   - Thaumaturge Lamps of Growth speed up pots within their 6-block reach too (1.0.2), each paying one of its charges per pot every 10 seconds. A lamp with a redstone signal or no charges left doesn't help.
