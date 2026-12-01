@@ -1,5 +1,6 @@
 package dev.ryanhcode.sable.sublevel;
 
+import dev.ryanhcode.sable.companion.math.Pose3d;
 import dev.ryanhcode.sable.sublevel.plot.LevelPlot;
 import net.minecraft.world.level.Level;
 
@@ -10,6 +11,10 @@ public abstract class SubLevel {
     }
 
     public LevelPlot getPlot() {
+        throw new AssertionError("stub");
+    }
+
+    public Pose3d logicalPose() {
         throw new AssertionError("stub");
     }
 }

@@ -17,6 +17,7 @@ Companion mods for the **Create: Mint & Machine** modpack (NeoForge 1.21.1). The
 | `botaniaars` | Botania & Ars Nouveau Balance | `botania_ars_balance` | `config/botania_ars_balance-common.toml` |
 | `packtweaks` | Create: Mint & Machine - Pack Tweaks | `mintmachine_tweaks` | data files: `mintmachine_tweaks/recipe_edits/`, `mintmachine_tweaks/tag_edits/` (data), `mintmachine_tweaks/tooltips/` (assets) |
 | `tooltipfixes` | Tooltip Thread Fixes | `tooltip_thread_fixes` | none |
+| `realms` | Create: Mint & Machine - Realms | `mintmachine_realms` | none (ship portals can be switched off in AeroPortals' `travel_methods.disabled`: `mintmachine:portals`, `mintmachine:steamworks`) |
 
 - **Economy:**
   - Villagers and wandering traders trade in Create: Numismatics coins.
@@ -37,6 +38,12 @@ Companion mods for the **Create: Mint & Machine** modpack (NeoForge 1.21.1). The
   - Tag edit files add to any registry's tags as they load (`"@mod"` means every entry of a mod; `add_by_name` matches item names across listed mods; `min_members` drops small groups). Used for the food groups Almost Unified merges and the creative tabs JEI skips.
   - Puts Create Stuff 'N Additions' uncraftable items in `c:hidden_from_recipe_viewers`, adds the Chipped and Rechiseled workbenches back to JEI, gives Cataclysm's Ring of Grudged its bonus in the shared Curios ring slot, and adds gray tooltip lines from tooltip files (client).
 - **Tooltip Thread Fixes** (client only): stops the creative-search crashes caused by mods whose tooltip code isn't safe the first time two threads run it (Applied Botanical Machinery, Create: Simulated, Curios with Relics, Botania Revived), by running each first use ahead of time on the main thread. Every mod is optional.
+- **Realms:** the portals to the pack's Deep Ocean (Copper Casing frame, Ocean Key) and Sky Islands (Brass Casing frame, Sky Key), made with BBL Portals.
+  - The first trip builds the portal on the other side and pairs the two: on a raft at the Deep Ocean's surface, on the island below or the nearest Sky Island (found from the dimension's `site_distance` density function), on the ground or a raft in the Overworld.
+  - With AeroPortals, airships and submarines go through these portals and the Steamworks Realm portal (Create: Dimension) with their crew, and come out in front of the paired portal.
+  - The Homeward Compass takes a player from the Deep Ocean, Sky Islands or Steamworks Realm back to where they left from (saved on each trip out; survives death).
+  - Cataclysm's Deeplings and Coral Golem don't spawn naturally in the five shallow ocean biomes outside the Deep Ocean.
+  - The keys and the compass are still KubeJS items (`kubejs:ocean_key`, `kubejs:sky_key`, `kubejs:homeward_compass`). BBL Portals, AeroPortals and Create: Dimension are optional.
 - **Magic Balance:** the pack's own magic choices (planned: Hephaestus Forge values and tooltips for other schools' items, the magic link recipes). Empty for now.
 - **Growth Accelerators:**
   - Mystical Agriculture Growth Accelerators and Botania Agricarnations speed up Botany Pots.
