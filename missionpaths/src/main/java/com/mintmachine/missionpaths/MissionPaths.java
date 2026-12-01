@@ -2,7 +2,10 @@ package com.mintmachine.missionpaths;
 
 import com.kryeit.Missions;
 import com.mojang.logging.LogUtils;
+import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.config.ModConfig;
+import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.server.ServerAboutToStartEvent;
 import net.neoforged.neoforge.event.server.ServerStartedEvent;
@@ -15,13 +18,17 @@ import org.slf4j.Logger;
  * <p>
  * It also keeps Missions' saved data with the world that is running ({@link StorageSwitch}): Missions 0.5.2 fixes the
  * file to the first world opened in a game session.
+ * <p>
+ * In the player's game, {@link PauseButtons} adds Missions (and BRNQuest Guide) buttons to the pause menu.
  */
 @Mod(MissionPaths.MOD_ID)
 public final class MissionPaths {
     public static final String MOD_ID = "missions_paths";
     private static final Logger LOG = LogUtils.getLogger();
 
-    public MissionPaths() {
+    public MissionPaths(ModContainer container) {
+        container.registerConfig(ModConfig.Type.CLIENT, ClientConfig.SPEC);
+        if (FMLEnvironment.dist.isClient()) PauseButtons.register();
         NeoForge.EVENT_BUS.addListener(ServerAboutToStartEvent.class, e -> StorageSwitch.onServerAboutToStart(e.getServer()));
         NeoForge.EVENT_BUS.addListener(ServerStartedEvent.class, e -> {
             if (Missions.getConfig() == null) {

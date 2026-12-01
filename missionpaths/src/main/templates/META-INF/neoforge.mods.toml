@@ -11,7 +11,7 @@ displayURL="https://github.com/TheSkyFell/mint-machine-mods"
 authors="${mod_authors}"
 credits="Made for the Create: Mint & Machine modpack"
 description='''
-Splits the Missions mod's 10 weekly missions evenly between paths (by default 2 each of Create, Travel, Magic, Farming and Fishing), and keeps rerolls in a mission's own path. Paths are set on the sub-missions in config/missions/missions.json; how many slots each path gets is set in config/missions/paths.json.
+Splits the Missions mod's 10 weekly missions evenly between paths (by default 2 each of Create, Travel, Magic, Farming and Fishing), and keeps rerolls in a mission's own path. Paths are set on the sub-missions in config/missions/missions.json; how many slots each path gets is set in config/missions/paths.json. Also adds a Missions button (and a Guide button for BRNQuest, if installed) to the pause menu; pauseMenuButtons in config/missions_paths-client.toml turns them off.
 '''
 
 [[mixins]]
