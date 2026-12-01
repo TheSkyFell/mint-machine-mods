@@ -7,6 +7,18 @@
     {
       "type": "neoforge:mod_loaded",
       "modid": "forbidden_arcanus"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "forbidden_arcanus:runic_deepslate"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "forbidden_arcanus:rune"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "create:experience_nugget"
     }
   ],
   "type": "create:crushing",

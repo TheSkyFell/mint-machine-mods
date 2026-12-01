@@ -7,6 +7,14 @@
     {
       "type": "neoforge:mod_loaded",
       "modid": "hearth_and_timber"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "hearth_and_timber:quicklime"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "enchanted:quicklime"
     }
   ],
   "type": "minecraft:crafting_shapeless",
