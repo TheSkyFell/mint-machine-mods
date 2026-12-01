@@ -1,0 +1,35 @@
+blank_issues_enabled: false
+contact_links:
+  - name: "Create: Mint & Machine - Economy"
+    url: https://github.com/TheSkyFell/mintmachine-economy/issues/new/choose
+    about: This mod has its own repository now. Report it there.
+  - name: "Botany Pots: Growth Accelerators"
+    url: https://github.com/TheSkyFell/botanypots-accelerators/issues/new/choose
+    about: This mod has its own repository now. Report it there.
+  - name: "Create: Stuff 'N Additions Jetpack Curio Compat"
+    url: https://github.com/TheSkyFell/sa-jetpack-curio-compat/issues/new/choose
+    about: This mod has its own repository now. Report it there.
+  - name: "Automated Logistics: OPAC Parties"
+    url: https://github.com/TheSkyFell/aal-opac-bridge/issues/new/choose
+    about: This mod has its own repository now. Report it there.
+  - name: "Missions Paths"
+    url: https://github.com/TheSkyFell/missions-paths/issues/new/choose
+    about: This mod has its own repository now. Report it there.
+  - name: "Create: Mint & Machine - Aeronautics Fixes"
+    url: https://github.com/TheSkyFell/mintmachine-aerofixes/issues/new/choose
+    about: This mod has its own repository now. Report it there.
+  - name: "Xaero's Map Item Curios Compat"
+    url: https://github.com/TheSkyFell/xaero-map-item-curios/issues/new/choose
+    about: This mod has its own repository now. Report it there.
+  - name: "Thaumaturge OPAC Compat (was Claim Ward)"
+    url: https://github.com/TheSkyFell/claimward/issues/new/choose
+    about: This mod has its own repository now. Report it there.
+  - name: "Botania & Ars Nouveau Balance"
+    url: https://github.com/TheSkyFell/botania-ars-balance/issues/new/choose
+    about: This mod has its own repository now. Report it there.
+  - name: "Tooltip Thread Fixes"
+    url: https://github.com/TheSkyFell/tooltip-thread-fixes/issues/new/choose
+    about: This mod has its own repository now. Report it there.
+  - name: "Create: Mint & Machine - Realms"
+    url: https://github.com/TheSkyFell/mintmachine-realms/issues/new/choose
+    about: This mod has its own repository now. Report it there.

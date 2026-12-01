@@ -41,7 +41,7 @@ jobs:
         run: |
           set -e
           bad=0
-          for jar in economy/build/libs/*.jar combat/build/libs/*.jar accelerators/build/libs/*.jar jetpack/build/libs/*.jar opacbridge/build/libs/*.jar missionpaths/build/libs/*.jar aerofixes/build/libs/*.jar xaerocurios/build/libs/*.jar claimward/build/libs/*.jar magic/build/libs/*.jar botaniaars/build/libs/*.jar packtweaks/build/libs/*.jar tooltipfixes/build/libs/*.jar realms/build/libs/*.jar; do
+          for jar in combat/build/libs/*.jar magic/build/libs/*.jar packtweaks/build/libs/*.jar; do
             others=$(unzip -Z1 "$jar" | grep '\.class$' | grep -v '^com/mintmachine/' || true)
             if [ -n "$others" ]; then
               echo "::error::$jar contains classes outside com/mintmachine:"; echo "$others"; bad=1
@@ -55,20 +55,9 @@ jobs:
         with:
           name: mint-machine-mods
           path: |
-            economy/build/libs/*.jar
             combat/build/libs/*.jar
-            accelerators/build/libs/*.jar
-            jetpack/build/libs/*.jar
-            opacbridge/build/libs/*.jar
-            missionpaths/build/libs/*.jar
-            aerofixes/build/libs/*.jar
-            xaerocurios/build/libs/*.jar
-            claimward/build/libs/*.jar
             magic/build/libs/*.jar
-            botaniaars/build/libs/*.jar
             packtweaks/build/libs/*.jar
-            tooltipfixes/build/libs/*.jar
-            realms/build/libs/*.jar
 
       # Latest build log and jars on the ci-output branch, so they can be read without signing in
       - name: Publish build output
@@ -76,7 +65,7 @@ jobs:
         run: |
           mkdir -p out
           cp build.log out/ 2>/dev/null || true
-          for d in economy combat accelerators jetpack opacbridge missionpaths aerofixes xaerocurios claimward magic botaniaars packtweaks tooltipfixes realms; do cp $d/build/libs/*.jar out/ 2>/dev/null || true; done
+          for d in combat magic packtweaks; do cp $d/build/libs/*.jar out/ 2>/dev/null || true; done
           echo "build=${{ steps.build.outcome }} check=${{ steps.check.outcome }}" > out/RESULT
           echo "${GITHUB_SHA}" > out/SHA
           cd out
