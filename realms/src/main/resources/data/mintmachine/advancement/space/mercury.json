@@ -1,0 +1,42 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "northstar"
+    }
+  ],
+  "parent": "northstar:one_giant_leap",
+  "display": {
+    "icon": {
+      "id": "northstar:mercury_stone"
+    },
+    "title": {
+      "text": "Reached Mercury"
+    },
+    "description": {
+      "text": "Land on Mercury"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "landed": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "dimension": "northstar:mercury"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}
