@@ -11,7 +11,7 @@ displayURL="https://github.com/TheSkyFell/mint-machine-mods"
 authors="${mod_authors}"
 credits="Made for the Create: Mint & Machine modpack"
 description='''
-Create: Mint & Machine's own magic choices: Hephaestus Forge values for other schools' items, with their tooltips, and the recipes that link the schools.
+Create: Mint & Machine's own magic choices, moved out of KubeJS scripts so a world loads faster: Hephaestus Forge values for other schools' items, with their tooltips (config/mintmachine_magic/forge_essences.json), the recipes that link Forbidden & Arcanus and Thaumaturge to Botania, Create and Ars Nouveau, and recipe edit files for Pack Tweaks (no starmetal seeds; Enchanted's Quicklime from Hearth & Timber's).
 '''
 
 [[dependencies.${mod_id}]]

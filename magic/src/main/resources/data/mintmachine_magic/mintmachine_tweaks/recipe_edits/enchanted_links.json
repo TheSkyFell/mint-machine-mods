@@ -1,0 +1,14 @@
+{
+  "_about": [
+    "Enchanted's Quicklime: Calcite smelts into Hearth & Timber's Quicklime block only (a furnace can follow just one of two recipes for the same input), and the block crafts or mills into Enchanted's Quicklime powder (recipes in this mod)."
+  ],
+  "required_mods": [
+    "enchanted",
+    "hearth_and_timber"
+  ],
+  "remove": [
+    {
+      "id": "enchanted:quicklime"
+    }
+  ]
+}

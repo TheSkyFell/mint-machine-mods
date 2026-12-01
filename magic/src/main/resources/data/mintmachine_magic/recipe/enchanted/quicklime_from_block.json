@@ -1,0 +1,23 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "enchanted"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "hearth_and_timber"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "hearth_and_timber:quicklime"
+    }
+  ],
+  "result": {
+    "id": "enchanted:quicklime",
+    "count": 1
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "mysticalagriculture:starmetal_seeds",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:starmetal_essence",
+      "required": false
+    }
+  ]
+}

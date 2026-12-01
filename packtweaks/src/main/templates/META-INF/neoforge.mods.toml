@@ -1,0 +1,32 @@
+modLoader="javafml"
+loaderVersion="${loader_version_range}"
+license="${mod_license}"
+issueTrackerURL="https://github.com/TheSkyFell/mint-machine-mods/issues"
+
+[[mods]]
+modId="${mod_id}"
+version="${mod_version}"
+displayName="${mod_name}"
+displayURL="https://github.com/TheSkyFell/mint-machine-mods"
+authors="${mod_authors}"
+credits="Made for the Create: Mint & Machine modpack"
+description='''
+Create: Mint & Machine's recipe and list tweaks, done in Java instead of KubeJS scripts so a world loads faster. Recipe edit files (data/<namespace>/mintmachine_tweaks/recipe_edits/*.json, from any datapack, kubejs/data or another mod) remove recipes and swap their inputs or outputs before the recipes are read, and the pack's recipe scans run on the same pass.
+'''
+
+[[mixins]]
+config="mintmachine_tweaks.mixins.json"
+
+[[dependencies.${mod_id}]]
+    modId="neoforge"
+    type="required"
+    versionRange="${neo_version_range}"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="minecraft"
+    type="required"
+    versionRange="${minecraft_version_range}"
+    ordering="NONE"
+    side="BOTH"

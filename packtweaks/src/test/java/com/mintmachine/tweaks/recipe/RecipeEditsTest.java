@@ -1,0 +1,111 @@
+package com.mintmachine.tweaks.recipe;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.function.Function;
+
+import org.junit.jupiter.api.Test;
+
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+
+class RecipeEditsTest {
+    static JsonObject json(String s) {
+        return JsonParser.parseString(s.replace('\'', '"')).getAsJsonObject();
+    }
+
+    static final String SHAPED = "{'type':'minecraft:crafting_shaped','pattern':['CC'],'key':{'C':{'item':'minecraft:chest'}},'result':{'id':'a:box','count':1}}";
+    static final String CREATE = "{'type':'create:mixing','ingredients':[{'item':'tfmg:silicon_ingot'},{'tag':'c:sand'}],"
+            + "'results':[{'id':'tfmg:silicon_ingot','count':2},{'id':'minecraft:water','amount':250}]}";
+    static final String ARS = "{'type':'ars_nouveau:crush','input':{'tag':'x:ores'},'output':[{'chance':1.0,'stack':{'count':1,'id':'x:gem'}}]}";
+
+    @Test
+    void readsInputsAndOutputs() {
+        assertEquals(Set.of("minecraft:chest"), RecipeJson.inputs(json(SHAPED)));
+        assertEquals(Set.of("a:box"), RecipeJson.outputs(json(SHAPED)));
+        assertEquals(Set.of("tfmg:silicon_ingot"), RecipeJson.outputs(json(CREATE))); // the fluid result is skipped
+        assertEquals(Set.of("x:gem"), RecipeJson.outputs(json(ARS)));
+        assertEquals("minecraft:smelting", RecipeJson.type(json("{'type':'smelting'}")));
+    }
+
+    @Test
+    void replacesInputsWithAnItemATagOrAList() {
+        JsonObject r = json(SHAPED);
+        assertEquals(1, RecipeJson.replaceInput(r, "minecraft:chest", JsonParser.parseString("\"#c:chests\"")));
+        assertEquals("c:chests", r.getAsJsonObject("key").getAsJsonObject("C").get("tag").getAsString());
+        JsonObject c = json(CREATE);
+        assertEquals(1, RecipeJson.replaceInput(c, "tfmg:silicon_ingot", JsonParser.parseString("[\"a:x\",\"#c:y\"]")));
+        assertTrue(c.getAsJsonArray("ingredients").get(0).isJsonArray());
+        assertEquals(Set.of("tfmg:silicon_ingot"), RecipeJson.outputs(c)); // results untouched
+    }
+
+    @Test
+    void replacesOutputs() {
+        JsonObject c = json(CREATE);
+        assertEquals(1, RecipeJson.replaceOutput(c, "tfmg:silicon_ingot", "ae2:silicon"));
+        assertEquals(Set.of("ae2:silicon"), RecipeJson.outputs(c));
+        assertEquals(Set.of("tfmg:silicon_ingot"), RecipeJson.inputs(c)); // inputs untouched
+    }
+
+    @Test
+    void filtersWorkLikeKubeJs() {
+        RecipeFilter.Recipe r = RecipeFilter.of("create:mixing/silicon", json(CREATE));
+        assertTrue(RecipeFilter.parse(json("{'input':'tfmg:silicon_ingot'}")).test(r));
+        assertTrue(RecipeFilter.parse(json("{'output':'tfmg:silicon_ingot','type':'create:mixing'}")).test(r));
+        assertFalse(RecipeFilter.parse(json("{'output':'tfmg:silicon_ingot','not':[{'mod':'create'}]}")).test(r));
+        assertTrue(RecipeFilter.parse(JsonParser.parseString("[{'id':'x:y'},{'mod':'create'}]".replace('\'', '"'))).test(r));
+        assertEquals(List.of("a:b", "c:d"), RecipeFilter.parse(JsonParser.parseString("[{\"id\":\"a:b\"},{\"id\":\"c:d\"}]")).plainIds());
+    }
+
+    @Test
+    void editFilesRemoveAndReplace() {
+        Map<String, JsonElement> recipes = new LinkedHashMap<>();
+        recipes.put("a:box", json(SHAPED));
+        recipes.put("create:mixing/silicon", json(CREATE));
+        recipes.put("x:crush", json(ARS));
+        RecipeEdits.EditFile f = RecipeEdits.parse("t:test", json("{'remove':[{'output':'x:gem'}],"
+                + "'replace_input':[{'from':'minecraft:chest','to':['minecraft:chest','quark:oak_chest'],'filter':{'type':'minecraft:crafting_shaped'}}],"
+                + "'replace_output':[{'from':'tfmg:silicon_ingot','to':'ae2:silicon'}]}"));
+        RecipeEdits.Result res = RecipeEdits.apply(recipes, Function.identity(), List.of(f), m -> true);
+        assertFalse(recipes.containsKey("x:crush"));
+        assertEquals(Map.of("t:test", 1), res.removedByFile);
+        assertEquals(Map.of("t:test", 2), res.changedByFile);
+        assertTrue(recipes.get("a:box").getAsJsonObject().getAsJsonObject("key").get("C").isJsonArray());
+    }
+
+    @Test
+    void filesForMissingModsAreSkipped() {
+        Map<String, JsonElement> recipes = new LinkedHashMap<>();
+        recipes.put("x:crush", json(ARS));
+        RecipeEdits.EditFile f = RecipeEdits.parse("t:test", json("{'required_mods':['nope'],'remove':[{'id':'x:crush'}]}"));
+        RecipeEdits.apply(recipes, Function.identity(), List.of(f), m -> !m.equals("nope"));
+        assertTrue(recipes.containsKey("x:crush"));
+    }
+
+    @Test
+    void codeAddedRecipesAreCheckedAfterReading() {
+        Map<String, JsonElement> recipes = new LinkedHashMap<>();
+        recipes.put("a:box", json(SHAPED));
+        RecipeEdits.EditFile f = RecipeEdits.parse("t:test", json("{'remove':[{'id':'ma:seed/infusion/starmetal'},{'output':'a:box'}]}"));
+        RecipeEdits.Result res = RecipeEdits.apply(recipes, Function.identity(), List.of(f), m -> true);
+        assertTrue(res.removeAfterReading("ma:seed/infusion/starmetal", "ma:infusion", Set::of, Set::of));
+        assertFalse(res.removeAfterReading("ma:other", "ma:infusion", Set::of, Set::of));
+    }
+
+    @Test
+    void conditions() {
+        JsonObject r = json("{'neoforge:conditions':[{'type':'neoforge:mod_loaded','modid':'create'},"
+                + "{'type':'neoforge:not','value':{'type':'neoforge:item_exists','item':'x:y'}}]}");
+        assertTrue(Conditions.met(r, m -> m.equals("create"), i -> false));
+        assertFalse(Conditions.met(r, m -> false, i -> false));
+        assertFalse(Conditions.met(r, m -> true, i -> true));
+        assertTrue(Conditions.met(json("{}"), m -> false, i -> false));
+    }
+}

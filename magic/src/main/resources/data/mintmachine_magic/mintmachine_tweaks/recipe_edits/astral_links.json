@@ -1,0 +1,26 @@
+{
+  "_about": [
+    "Starmetal can't be farmed: Mystical Agriculture's starmetal seeds, their essence recipe and the Botany Pots crop are removed (the seeds and essence are hidden in c:hidden_from_recipe_viewers). The infusion and reprocessor seed recipes are added in code, so they're caught after the recipes are read."
+  ],
+  "required_mods": [
+    "astralsorcery",
+    "mysticalagriculture"
+  ],
+  "remove": [
+    {
+      "id": "mysticalagriculture:seed/crafting/starmetal"
+    },
+    {
+      "id": "mysticalagriculture:seed/infusion/starmetal"
+    },
+    {
+      "id": "mysticalagriculture:seed/reprocessor/starmetal"
+    },
+    {
+      "id": "mysticalagriculture:essence/astralsorcery/starmetal_ingot"
+    },
+    {
+      "id": "botanypots:mysticalagriculture/crop/starmetal_seeds"
+    }
+  ]
+}
