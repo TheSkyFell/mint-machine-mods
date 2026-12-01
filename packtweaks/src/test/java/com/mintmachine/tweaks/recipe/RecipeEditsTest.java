@@ -141,4 +141,32 @@ class RecipeEditsTest {
         assertEquals(2, RecipeJson.replaceFluid(r, "h:beer", "b:beer"));
         assertEquals("h:beer", r.getAsJsonArray("ingredients").get(0).getAsJsonObject().get("item").getAsString());
     }
+
+    @Test
+    void conditionsAreNotIngredients() {
+        // kubejs:silicon/tfmg_ingot_to_ae2: an item_exists condition names the item being swapped
+        JsonObject r = json("{'neoforge:conditions':[{'type':'neoforge:item_exists','item':'tfmg:silicon_ingot'}],"
+                + "'type':'minecraft:crafting_shapeless','ingredients':[{'item':'tfmg:silicon_ingot'}],'result':{'id':'ae2:silicon','count':1}}");
+        assertEquals(Set.of("tfmg:silicon_ingot"), RecipeJson.inputs(r));
+        assertEquals(1, RecipeJson.replaceInput(r, "tfmg:silicon_ingot", JsonParser.parseString("\"#c:ingots/silicon\"")));
+        assertEquals("tfmg:silicon_ingot", r.getAsJsonArray("neoforge:conditions").get(0).getAsJsonObject().get("item").getAsString());
+        JsonObject f = json("{'neoforge:conditions':[{'type':'x:fluid_exists','fluid':'h:beer'}],'type':'x','ingredients':[{'fluid':'h:beer','amount':1}]}");
+        assertEquals(1, RecipeJson.replaceFluid(f, "h:beer", "b:beer"));
+        assertEquals("h:beer", f.getAsJsonArray("neoforge:conditions").get(0).getAsJsonObject().get("fluid").getAsString());
+    }
+
+    @Test
+    void createNestedResults() {
+        // Create 6 / Ironworks / Ultimate Factory: {"item": {"id": ...}, "chance": ...}; the fluid entry stays a fluid
+        JsonObject r = json("{'type':'create:compacting','heat_requirement':'heated','ingredients':[{'item':'minecraft:coal_block'},"
+                + "{'type':'fluid_stack','amount':100,'fluid':'minecraft:lava'}],'results':[{'chance':0.3,'item':{'id':'minecraft:diamond'}},"
+                + "{'amount':125,'id':'fruitsdelight:apple_jam'}]}");
+        assertEquals(Set.of("minecraft:diamond"), RecipeJson.outputs(r));
+        assertEquals(Set.of("minecraft:coal_block"), RecipeJson.inputs(r));
+        assertEquals(1, RecipeJson.replaceOutput(r, "minecraft:diamond", "minecraft:emerald"));
+        assertEquals("minecraft:emerald", r.getAsJsonArray("results").get(0).getAsJsonObject().getAsJsonObject("item").get("id").getAsString());
+        assertEquals(Set.of("x:a"), RecipeJson.inputs(json("{'type':'x','ingredients':[{'item':{'id':'x:a'}}]}")));
+        RecipeFilter.Recipe f = RecipeFilter.of("create_ultimate_factory:compacting_coalblock", r);
+        assertTrue(RecipeFilter.parse(json("{'mod':'create_ultimate_factory','type':'create:compacting','output':'minecraft:emerald'}")).test(f));
+    }
 }

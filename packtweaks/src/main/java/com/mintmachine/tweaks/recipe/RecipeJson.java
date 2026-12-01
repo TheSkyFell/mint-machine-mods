@@ -13,13 +13,25 @@ import com.google.gson.JsonPrimitive;
  * Reads and changes a recipe's JSON without knowing its recipe type, the way KubeJS's input and output filters do for
  * the common formats: ingredients are objects with an {@code "item"} (vanilla, Create, most mods); results sit under
  * {@code result}, {@code results}, {@code output} or {@code outputs}, as an item id string or an object with
- * {@code "id"} or {@code "item"} (or Ars Nouveau's {@code "stack"} wrapper). Objects with an {@code "amount"} are fluid
- * stacks and are skipped. Plain Java (Gson only), so it can be tested without the game.
+ * {@code "id"} or {@code "item"} (or Ars Nouveau's {@code "stack"} wrapper, or Create's {@code "item": {"id": ...}}).
+ * Objects with an {@code "amount"} are fluid stacks and are skipped. Load conditions ({@code neoforge:conditions} and
+ * the like) aren't ingredients: they're never read or changed. Plain Java (Gson only), so it can be tested without the
+ * game.
  */
 public final class RecipeJson {
     private RecipeJson() {}
 
     private static final Set<String> RESULT_KEYS = Set.of("result", "results", "output", "outputs");
+
+    /** {@code neoforge:conditions}, {@code conditions}, {@code fabric:load_conditions}: not part of the recipe. */
+    static boolean isConditions(String key) {
+        return key.equals("conditions") || key.endsWith(":conditions") || key.endsWith("load_conditions");
+    }
+
+    /** Keys whose values are neither ingredients nor results. */
+    private static boolean skipForInputs(String key) {
+        return RESULT_KEYS.contains(key) || isConditions(key);
+    }
 
     /** Item ids among the recipe's results. Empty when the format isn't one of the common ones. */
     public static Set<String> outputs(JsonObject recipe) {
@@ -42,6 +54,10 @@ public final class RecipeJson {
                 collectOutputs(o.get("stack"), out);
                 return;
             }
+            if (o.has("item") && o.get("item").isJsonObject()) {
+                collectOutputs(o.get("item"), out); // Create 6: {"item": {"id": ...}, "chance": ...}
+                return;
+            }
             if (o.has("amount") || o.has("fluid")) return; // a fluid stack
             String id = string(o, "id");
             if (id == null) id = string(o, "item");
@@ -56,7 +72,7 @@ public final class RecipeJson {
     public static Set<String> inputs(JsonObject recipe) {
         Set<String> in = new LinkedHashSet<>();
         for (Map.Entry<String, JsonElement> e : recipe.entrySet()) {
-            if (RESULT_KEYS.contains(e.getKey())) continue;
+            if (skipForInputs(e.getKey())) continue;
             collectInputs(e.getValue(), in);
         }
         return in;
@@ -69,10 +85,15 @@ public final class RecipeJson {
             JsonObject o = e.getAsJsonObject();
             String item = string(o, "item");
             if (item != null) in.add(item);
+            if (o.has("item") && o.get("item").isJsonObject()) {
+                String nested = string(o.getAsJsonObject("item"), "id");
+                if (nested != null) in.add(nested);
+            }
             String tag = string(o, "tag");
             if (tag != null) in.add("#" + tag);
             for (Map.Entry<String, JsonElement> x : o.entrySet()) {
-                if (!x.getKey().equals("item") && !x.getKey().equals("tag")) collectInputs(x.getValue(), in);
+                String k = x.getKey();
+                if (!k.equals("item") && !k.equals("tag") && !isConditions(k)) collectInputs(x.getValue(), in);
             }
         }
     }
@@ -85,7 +106,7 @@ public final class RecipeJson {
     public static int replaceInput(JsonObject recipe, String from, JsonElement to) {
         int n = 0;
         for (Map.Entry<String, JsonElement> e : recipe.entrySet()) {
-            if (RESULT_KEYS.contains(e.getKey())) continue;
+            if (skipForInputs(e.getKey())) continue;
             JsonElement v = e.getValue();
             if (isItem(v, from)) {
                 e.setValue(swapped(v.getAsJsonObject(), to));
@@ -111,6 +132,7 @@ public final class RecipeJson {
             }
         } else if (e.isJsonObject()) {
             for (Map.Entry<String, JsonElement> x : e.getAsJsonObject().entrySet()) {
+                if (isConditions(x.getKey())) continue;
                 if (isItem(x.getValue(), from)) {
                     x.setValue(swapped(x.getValue().getAsJsonObject(), to));
                     n++;
@@ -188,6 +210,7 @@ public final class RecipeJson {
         } else if (e.isJsonObject()) {
             JsonObject o = e.getAsJsonObject();
             if (o.has("stack") && o.get("stack").isJsonObject()) return replaceOutputIn(o.get("stack"), from, to);
+            if (o.has("item") && o.get("item").isJsonObject()) return replaceOutputIn(o.get("item"), from, to);
             if (o.has("amount") || o.has("fluid")) return 0;
             for (String k : new String[] {"id", "item"}) {
                 if (from.equals(string(o, k))) {
@@ -219,6 +242,7 @@ public final class RecipeJson {
                 n++;
             }
             for (Map.Entry<String, JsonElement> x : o.entrySet()) {
+                if (isConditions(x.getKey())) continue;
                 if (x.getValue().isJsonArray() || x.getValue().isJsonObject()) n += replaceFluid(x.getValue(), from, to);
             }
         }

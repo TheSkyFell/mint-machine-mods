@@ -79,7 +79,7 @@ public final class RecipePass {
         }
         if (gone.isEmpty()) return;
         manager.replaceRecipes(keep);
-        PackTweaks.LOG.info("[Pack Tweaks] removed {} recipe(s) added in code: {}", gone.size(), gone);
+        PackTweaks.LOG.info("[Pack Tweaks] removed {} more recipe(s) once loaded (added in code, or results the JSON pass couldn't read): {}", gone.size(), gone);
     }
 
     private static Set<String> inputs(RecipeHolder<?> h) {
