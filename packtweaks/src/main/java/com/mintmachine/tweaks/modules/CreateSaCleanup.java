@@ -18,8 +18,7 @@ import net.minecraft.resources.ResourceLocation;
 
 /**
  * Create Stuff 'N Additions (and its Create Stuff &amp; Netherite Additions add-on), trimmed to what the pack doesn't
- * already have. Uncraftable (and hidden from JEI by kubejs/server_scripts/create_sa_cleanup.js, which keeps only that
- * part): its own netherite jetpack and exoskeleton when the add-on (create_nj) is installed; its copper and brass armor
+ * already have. Uncraftable (and hidden from JEI by {@link CreateSaHidden}): its own netherite jetpack and exoskeleton when the add-on (create_nj) is installed; its copper and brass armor
  * and tools (VanillaBackport has the copper set, Create: Ironworks the brass set); and jetpacks from any mod other than
  * these two. Recipes that used one of them take the kept equivalent instead (VanillaBackport's copper, Ironworks'
  * brass, the add-on's netherite). Items are matched by name, so exact ids don't need to be known. Was the recipe part
@@ -39,8 +38,12 @@ public final class CreateSaCleanup implements RecipeModule {
         return "Create Stuff 'N Additions clean-up";
     }
 
-    /** The items this hides (the KubeJS script lists the same ones for JEI). */
+    /** The items this hides (CreateSaHidden puts the same ones in c:hidden_from_recipe_viewers for JEI). */
     static List<String> hidden(RecipeSet recipes) {
+        return hidden(recipes::modLoaded);
+    }
+
+    static List<String> hidden(java.util.function.Predicate<String> modLoaded) {
         List<String> out = new ArrayList<>();
         for (ResourceLocation rl : BuiltInRegistries.ITEM.keySet()) {
             String ns = rl.getNamespace(), path = rl.getPath();
@@ -49,7 +52,7 @@ public final class CreateSaCleanup implements RecipeModule {
             if (jetpack || dupeGear) out.add(rl.toString());
         }
         for (Map.Entry<String, String> e : REPLACED_BY.entrySet()) {
-            if (!out.contains(e.getKey()) && recipes.modLoaded(e.getValue().substring(0, e.getValue().indexOf(':')))) out.add(e.getKey());
+            if (!out.contains(e.getKey()) && modLoaded.test(e.getValue().substring(0, e.getValue().indexOf(':')))) out.add(e.getKey());
         }
         return out;
     }
