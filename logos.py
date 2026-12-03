@@ -1,0 +1,229 @@
+"""Placeholder pixel-art logos for the six companion mods first listed on CurseForge on 2026-12-03."""
+import math
+
+from pxlib import Canvas, DARK, N
+
+WHITE = (0xfa, 0xfa, 0xf4)
+GREY_L, GREY_M, GREY_D = (0xc8, 0xcc, 0xd4), (0x96, 0x9c, 0xa8), (0x62, 0x68, 0x76)
+GOLD_L, GOLD_M, GOLD_D = (0xf6, 0xd6, 0x6b), (0xd9, 0xa5, 0x36), (0x9c, 0x6a, 0x1c)
+
+
+def magic_balance():
+    """An open spellbook with a four-point star rising out of it."""
+    c = Canvas((0x2a, 0x17, 0x40), (0x45, 0x27, 0x63))
+    cover_l, cover_d = (0x8e, 0x3f, 0xc2), (0x5e, 0x24, 0x8a)
+    page_l, page_d = (0xf3, 0xe9, 0xd2), (0xd6, 0xc6, 0xa2)
+    ink = (0x9a, 0x86, 0x66)
+    # covers (a wide shallow V), then the pages on top
+    for x in range(6, 34):
+        dip = abs(x - 19.5) // 7
+        top = 22 + (1 if x in (19, 20) else 0) - int(dip == 0) * 0
+        c.rect(x, top + 2, x, 31 - int(abs(x - 19.5) > 12), cover_d if x > 19 else cover_l)
+    for x in range(7, 33):
+        if x in (19, 20):
+            continue
+        edge = abs(x - 19.5)
+        top = 21 + int(edge < 3) + int(edge > 10)
+        c.rect(x, top, x, 28 - int(edge > 11), page_l if x < 19 else page_d)
+    c.rect(19, 23, 20, 30, cover_d)
+    for y, (a, b) in ((23, (10, 16)), (25, (9, 17)), (27, (10, 15)), (23, (23, 29)), (25, (22, 30)), (27, (24, 29))):
+        c.line(a, y, b, y, ink, solid=False)
+    # star: a plus with a bright core and a glow
+    glow = (0xb8, 0x8c, 0xf0)
+    for i in range(-8, 9):
+        w = 0 if abs(i) > 4 else 1
+        for j in range(-w, w + 1):
+            c.put(20 + j, 11 + i, GOLD_L if abs(i) < 3 else GOLD_M)
+            c.put(20 + i, 11 + j, GOLD_L if abs(i) < 3 else GOLD_M)
+    c.rect(19, 10, 21, 12, WHITE)
+    for x, y in ((12, 6), (29, 15), (27, 6), (11, 15)):
+        c.put(x, y, glow, solid=False)
+    c.save('magic_balance_logo.png')
+
+
+def realms():
+    """A copper-cased portal frame with a swirling sea-and-sky portal inside."""
+    c = Canvas((0x13, 0x1c, 0x3a), (0x22, 0x31, 0x5e))
+    cu_l, cu_m, cu_d = (0xf0, 0x9a, 0x62), (0xc4, 0x6b, 0x3c), (0x87, 0x45, 0x26)
+    x0, y0, x1, y1 = 9, 6, 30, 33
+    for y in range(y0, y1 + 1):
+        for x in range(x0, x1 + 1):
+            if x0 + 3 <= x <= x1 - 3 and y0 + 3 <= y <= y1 - 3:
+                continue
+            block = ((x - x0) // 3 + (y - y0) // 3) % 2
+            lit = x - x0 < 1 or y - y0 < 1
+            shade = x1 - x < 1 or y1 - y < 1
+            c.put(x, y, cu_l if lit else (cu_d if shade else (cu_m if block else cu_l)))
+    # portal: a spiral of teal and sky blue
+    teal, sky, deep, foam = (0x2b, 0xb3, 0xb0), (0x8f, 0xd8, 0xf5), (0x1d, 0x5f, 0x9e), (0xe8, 0xfb, 0xff)
+    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+    for y in range(y0 + 3, y1 - 2):
+        for x in range(x0 + 3, x1 - 2):
+            a = math.atan2(y - cy, x - cx)
+            r = math.hypot(x - cx, y - cy)
+            s = (a / (2 * math.pi) * 3 + r / 4.2) % 1
+            col = deep if s < 0.4 else (teal if s < 0.75 else sky)
+            if r < 1.6:
+                col = foam
+            c.put(x, y, col)
+    # rivets
+    for x, y in ((x0 + 1, y0 + 1), (x1 - 1, y0 + 1), (x0 + 1, y1 - 1), (x1 - 1, y1 - 1)):
+        c.put(x, y, (0x5c, 0x2e, 0x18))
+    for x, y in ((5, 8), (34, 13), (6, 27), (33, 30), (35, 21)):
+        c.put(x, y, WHITE, solid=False)
+    c.save('realms_logo.png')
+
+
+def pack_tweaks():
+    """A 3x3 crafting grid with a brass wrench across it."""
+    c = Canvas((0x2b, 0x22, 0x1a), (0x45, 0x37, 0x29))
+    slot, slot_edge_d, slot_edge_l = (0x8b, 0x8b, 0x8b), (0x37, 0x37, 0x37), (0xff, 0xff, 0xff)
+    panel = (0xc6, 0xc6, 0xc6)
+    c.rect(6, 6, 33, 33, panel)
+    for gy in range(3):
+        for gx in range(3):
+            sx, sy = 8 + gx * 8, 8 + gy * 8
+            c.rect(sx, sy, sx + 7, sy + 7, slot)
+            c.line(sx, sy, sx + 7, sy, slot_edge_d)
+            c.line(sx, sy, sx, sy + 7, slot_edge_d)
+            c.line(sx + 1, sy + 7, sx + 7, sy + 7, slot_edge_l)
+            c.line(sx + 7, sy + 1, sx + 7, sy + 7, slot_edge_l)
+    # a few items in the grid: a gear, a stick, an ingot
+    for x, y in ((11, 10), (12, 10), (10, 11), (13, 11), (10, 12), (13, 12), (11, 13), (12, 13)):
+        c.put(x, y, GOLD_M)
+    c.put(11, 11, GOLD_D); c.put(12, 12, GOLD_D); c.put(11, 12, GOLD_L); c.put(12, 11, GOLD_L)
+    c.line(26, 30, 29, 27, (0x8a, 0x5a, 0x2c))
+    c.rect(10, 27, 13, 28, (0xd8, 0xdc, 0xe2)); c.line(10, 29, 13, 29, GREY_D)
+    # the wrench, brass, lower-left to upper-right
+    br_l, br_m, br_d = (0xf2, 0xc5, 0x5a), (0xc9, 0x93, 0x2b), (0x8c, 0x5e, 0x14)
+    for i in range(0, 20):
+        x, y = 9 + i, 30 - i
+        c.put(x, y, br_m); c.put(x + 1, y, br_l); c.put(x, y + 1, br_d)
+    hx, hy = 29.5, 9.5
+    jaw = set()
+    for y in range(N):
+        for x in range(N):
+            dx, dy = x - hx, y - hy
+            if math.hypot(dx, dy) > 4.8:
+                continue
+            along = (dx - dy) / math.sqrt(2)      # towards the upper right
+            across = (dx + dy) / math.sqrt(2)
+            if along > -0.5 and abs(across) < 1.6:
+                jaw.add((x, y))                  # the open jaw
+            else:
+                c.put(x, y, br_l if dx + dy < 0 else br_m)
+    for x, y in jaw:
+        c.shape.discard((x, y))
+    c.disc(8.5, 31.5, 2.6, lambda x, y, d: br_m)
+    c.save('pack_tweaks_logo.png')
+
+
+def thaumaturge_opac():
+    """A claim shield on the border between a green claimed chunk and purple taint."""
+    def bg(x, y):
+        return (x + 2 * y) % 5 == 0
+    c = Canvas((0x22, 0x3d, 0x22), (0x35, 0x5c, 0x33), bg)
+    taint_d, taint_l = (0x3a, 0x1a, 0x48), (0x5f, 0x2d, 0x75)
+    for y in range(3, 37):
+        for x in range(20, 37):
+            c.g[y][x] = taint_l if bg(x, y) else taint_d
+    # taint tendrils reaching for the border, and the dashed claim line
+    vein = (0x9b, 0x4f, 0xc4)
+    for x, y in ((33, 8), (32, 9), (31, 9), (30, 10), (34, 26), (33, 27), (31, 27), (30, 28), (29, 28),
+                 (35, 17), (34, 17), (33, 18)):
+        c.g[y][x] = vein
+    for y in range(3, 37):
+        if y % 3 != 0:
+            c.g[y][20] = (0xe8, 0xe0, 0x9a)
+    # shield
+    blue_l, blue_m, blue_d = (0x6f, 0xa8, 0xf0), (0x3a, 0x70, 0xc8), (0x24, 0x48, 0x8a)
+    for y in range(8, 33):
+        half = 10 if y < 22 else max(0, 10 - (y - 22))
+        for x in range(20 - half, 20 + half + 1):
+            edge = abs(x - 20) >= half - 1 or y == 8
+            c.put(x, y, GOLD_M if edge else (blue_l if x < 20 else blue_m))
+    c.rect(19, 11, 20, 27, WHITE)
+    c.rect(13, 16, 27, 17, WHITE)
+    c.put(20, 32, GOLD_D); c.put(21, 31, GOLD_D)
+    for y in range(23, 31):
+        half = max(0, 10 - (y - 22))
+        for x in range(21, 20 + half):
+            if c.get(x, y) == blue_m:
+                c.put(x, y, blue_d)
+    c.save('thaumaturge_opac_logo.png')
+
+
+def botania_ars():
+    """A balance with a Botania flower on one pan and an Ars Nouveau Source gem on the other."""
+    c = Canvas((0x1b, 0x2a, 0x2f), (0x2b, 0x42, 0x48))
+    # post, base and beam
+    c.rect(19, 9, 20, 30, GOLD_M); c.line(19, 9, 19, 30, GOLD_L)
+    c.rect(14, 31, 25, 32, GOLD_D); c.rect(16, 30, 23, 30, GOLD_M)
+    c.rect(7, 10, 32, 11, GOLD_M); c.line(7, 10, 32, 10, GOLD_L)
+    c.disc(19.5, 8.5, 1.8, lambda x, y, d: GOLD_L)
+    # strings and pans
+    for px in (10, 29):
+        c.line(px - 3, 12, px - 4, 22, GREY_L)
+        c.line(px + 3, 12, px + 4, 22, GREY_L)
+        c.rect(px - 5, 23, px + 5, 23, GOLD_M)
+        c.rect(px - 4, 24, px + 4, 24, GOLD_D)
+    # Botania flower on the left pan: pink petals, yellow middle, green stem
+    pink_l, pink_d = (0xf7, 0x9a, 0xc8), (0xd4, 0x5c, 0x9a)
+    c.rect(10, 18, 10, 22, (0x3f, 0x9b, 0x3a))
+    c.put(9, 20, (0x5f, 0xc2, 0x4e)); c.put(11, 21, (0x5f, 0xc2, 0x4e))
+    for x, y in ((10, 13), (8, 15), (12, 15), (10, 17), (9, 14), (11, 14), (9, 16), (11, 16)):
+        c.put(x, y, pink_l if y < 15 else pink_d)
+    c.put(10, 15, (0xf8, 0xe0, 0x5c))
+    # Source gem on the right pan: a purple diamond
+    gem_l, gem_m, gem_d = (0xe0, 0xa8, 0xff), (0xa8, 0x5c, 0xe6), (0x6c, 0x2c, 0xa8)
+    for y in range(14, 23):
+        half = (y - 14) if y < 18 else (22 - y)
+        for x in range(29 - half, 29 + half + 1):
+            c.put(x, y, gem_l if x < 29 and y < 18 else (gem_d if x > 29 and y >= 18 else gem_m))
+    c.put(28, 16, WHITE)
+    c.save('botania_ars_logo.png')
+
+
+def tooltip_fixes():
+    """A Minecraft-style tooltip box, cracked and stitched back together with a needle and thread."""
+    c = Canvas((0x1a, 0x1f, 0x2a), (0x29, 0x31, 0x42))
+    fill = (0x14, 0x06, 0x1c)
+    b_top, b_bot = (0x6a, 0x2c, 0xff), (0x32, 0x10, 0x8a)
+    x0, y0, x1, y1 = 5, 8, 34, 29
+    c.rect(x0 + 1, y0, x1 - 1, y1, fill)
+    c.rect(x0, y0 + 1, x1, y1 - 1, fill)
+    for y in range(y0 + 1, y1):
+        col = tuple(round(b_top[i] + (b_bot[i] - b_top[i]) * (y - y0) / (y1 - y0)) for i in range(3))
+        c.put(x0 + 1, y, col); c.put(x1 - 1, y, col)
+    c.line(x0 + 2, y0 + 1, x1 - 2, y0 + 1, b_top)
+    c.line(x0 + 2, y1 - 1, x1 - 2, y1 - 1, b_bot)
+    # text lines: a white title and grey lines, left of the crack
+    c.line(8, 12, 20, 12, WHITE, solid=False)
+    c.line(8, 16, 21, 16, GREY_M, solid=False)
+    c.line(8, 19, 19, 19, GREY_M, solid=False)
+    c.line(8, 22, 21, 22, GREY_M, solid=False)
+    c.line(8, 25, 16, 25, (0x5a, 0x9b, 0xf5), solid=False)
+    for y in (16, 19, 22):
+        c.line(30, y, 31, y, GREY_M, solid=False)
+    # a jagged crack through the box, stitched with red thread
+    gap = (0x3a, 0x44, 0x58)
+    crack = [(26, 8), (25, 9), (25, 10), (26, 11), (27, 12), (26, 13), (25, 14), (25, 15), (26, 16), (27, 17),
+             (27, 18), (26, 19), (25, 20), (25, 21), (26, 22), (27, 23), (26, 24), (25, 25), (25, 26), (26, 27),
+             (27, 28), (26, 29)]
+    for x, y in crack:
+        c.put(x, y, gap)
+    red_l, red_d = (0xf0, 0x52, 0x44), (0xa8, 0x24, 0x1e)
+    for y in (11, 15, 19, 23, 27):
+        c.put(23, y, red_d); c.put(24, y, red_l); c.put(25, y, red_l); c.put(26, y, red_l)
+        c.put(27, y, red_l); c.put(28, y, red_d)
+    # the needle above the box, trailing its thread into the top stitch
+    for i in range(8):
+        c.put(28 + i, 10 - i, GREY_L)
+    c.put(35, 3, GREY_M); c.put(34, 3, DARK)
+    c.line(28, 10, 28, 11, red_l)
+    c.save('tooltip_fixes_logo.png')
+
+
+for f in (magic_balance, realms, pack_tweaks, thaumaturge_opac, botania_ars, tooltip_fixes):
+    f()
+print('saved')

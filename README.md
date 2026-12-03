@@ -1,0 +1,5 @@
+# CurseForge logos (placeholders)
+
+Pixel-art logos for the companion-mod projects first listed on CurseForge on 2026-12-03: a 40x40 grid in the style of
+the earlier ones (gold frame, dark outline, dithered background), scaled to 400x400. `logos.py` draws them (needs
+Pillow). They are placeholders until the art is commissioned.
