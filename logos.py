@@ -1,4 +1,4 @@
-"""Placeholder pixel-art logos for the six companion mods first listed on CurseForge on 2026-12-03."""
+"""Placeholder pixel-art logos for the companion mods listed on CurseForge (six on 2026-12-03, Molten Metals on 2026-12-07)."""
 import math
 
 from pxlib import Canvas, DARK, N
@@ -224,6 +224,58 @@ def tooltip_fixes():
     c.save('tooltip_fixes_logo.png')
 
 
-for f in (magic_balance, realms, pack_tweaks, thaumaturge_opac, botania_ars, tooltip_fixes):
+def molten_metals():
+    """A tipped crucible pouring a glowing stream into an ingot mould, with three coloured molten droplets."""
+    c = Canvas((0x24, 0x12, 0x10), (0x3c, 0x1d, 0x16))
+    hot_w, hot_y, hot_o, hot_r = (0xff, 0xf4, 0xc8), (0xff, 0xd0, 0x4a), (0xf5, 0x8a, 0x1e), (0xc4, 0x46, 0x12)
+    # crucible: a tilted cup, top left, mouth pointing right
+    iron_l, iron_m, iron_d = GREY_L, GREY_M, GREY_D
+    cx, cy, ang = 12, 12, math.radians(-35)
+    ca, sa = math.cos(ang), math.sin(ang)
+    for y in range(40):
+        for x in range(40):
+            # rotate into the cup's frame
+            u = (x - cx) * ca + (y - cy) * sa
+            v = -(x - cx) * sa + (y - cy) * ca
+            if -7 <= u <= 6 and -5.5 <= v <= 5.5 and not (u > 4.5 and abs(v) < 3.6):
+                wall = abs(v) > 3.8 or u < -5.5
+                if wall:
+                    c.put(x, y, iron_l if v < 0 else (iron_d if v > 4.5 else iron_m))
+                else:
+                    c.put(x, y, hot_y if u > 1 else hot_o)
+    # lip of the crucible
+    c.put(18, 10, iron_l); c.put(19, 11, iron_m)
+    # stream: falls from the lip to the mould, white-hot core
+    for y in range(12, 28):
+        sway = 0 if y < 16 else (1 if y < 22 else 0)
+        x = 20 + sway
+        c.put(x - 1, y, hot_o); c.put(x, y, hot_w if y % 3 else hot_y); c.put(x + 1, y, hot_o)
+    # splash
+    for x, y, col in ((18, 27, hot_y), (23, 27, hot_y), (17, 26, hot_o), (24, 26, hot_o)):
+        c.put(x, y, col)
+    # ingot mould: a dark trapezoid tray filled with glowing metal
+    mould_l, mould_d = (0x6e, 0x5a, 0x52), (0x3e, 0x30, 0x2c)
+    for y in range(28, 35):
+        inset = (y - 28) // 2
+        for x in range(9 + inset, 32 - inset):
+            edge = y == 34 or x in (9 + inset, 31 - inset)
+            c.put(x, y, mould_d if edge else mould_l)
+    for x in range(11, 30):
+        c.put(x, 28, hot_o)
+        c.put(x, 29, hot_y if 13 <= x <= 27 else hot_o)
+    c.line(14, 29, 26, 29, hot_w)
+    # three droplets of other molten metals, top right: manasteel blue, void purple, platinum
+    for (dx, dy, l, m) in ((30, 8, (0x9a, 0xdd, 0xff), (0x3a, 0x8c, 0xd8)),
+                           (34, 14, (0xd2, 0x9a, 0xff), (0x7a, 0x3c, 0xc0)),
+                           (29, 18, (0xe6, 0xf2, 0xf8), (0x9c, 0xae, 0xbc))):
+        c.put(dx, dy - 2, m)
+        c.rect(dx - 1, dy - 1, dx + 1, dy + 1, m)
+        c.put(dx - 1, dy - 1, l); c.put(dx, dy - 1, l)
+        c.put(dx, dy + 2, m)
+    c.save('molten_metals_logo.png')
+
+
+
+for f in (magic_balance, realms, pack_tweaks, thaumaturge_opac, botania_ars, tooltip_fixes, molten_metals):
     f()
 print('saved')
