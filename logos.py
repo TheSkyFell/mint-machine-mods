@@ -1,5 +1,5 @@
 """Placeholder pixel-art logos for the companion mods listed on CurseForge (six on 2026-12-03, Molten Metals on 2026-12-07,
-Ars Facio on 2026-12-13)."""
+Ars Facio on 2026-12-13, Neural Menagerie and Twilight Rematch later on 2026-12-13)."""
 import math
 
 from pxlib import Canvas, DARK, N
@@ -324,6 +324,69 @@ def ars_facio():
     c.save('ars_facio_logo.png')
 
 
-for f in (magic_balance, realms, pack_tweaks, thaumaturge_opac, botania_ars, tooltip_fixes, molten_metals, ars_facio):
+def neural_menagerie():
+    """A circuit chip with gold pins and glowing traces, a green paw print lit up on its face."""
+    c = Canvas((0x10, 0x1c, 0x1a), (0x18, 0x2c, 0x28))
+    trace_l, trace_d = (0x7c, 0xf0, 0xb4), (0x2a, 0x8c, 0x64)
+    # traces running out to the edges (glow, not part of the outlined shape)
+    for y in (12, 19, 27):
+        c.line(4, y, 9, y, trace_d, solid=False); c.line(30, y, 35, y, trace_d, solid=False)
+        c.put(4, y, trace_l, solid=False); c.put(35, y, trace_l, solid=False)
+    for x in (13, 20, 26):
+        c.line(x, 4, x, 9, trace_d, solid=False); c.line(x, 30, x, 35, trace_d, solid=False)
+        c.put(x, 4, trace_l, solid=False); c.put(x, 35, trace_l, solid=False)
+    # gold pins on all four sides
+    for i in range(12, 28, 3):
+        c.rect(i, 8, i + 1, 9, GOLD_M); c.put(i, 8, GOLD_L)
+        c.rect(i, 30, i + 1, 31, GOLD_M); c.put(i, 31, GOLD_D)
+        c.rect(8, i, 9, i + 1, GOLD_M); c.put(8, i, GOLD_L)
+        c.rect(30, i, 31, i + 1, GOLD_M); c.put(31, i, GOLD_D)
+    # chip body with a bevelled edge
+    body_l, body_m, body_d = (0x4a, 0x54, 0x5e), (0x30, 0x38, 0x42), (0x1e, 0x24, 0x2c)
+    c.rect(10, 10, 29, 29, body_m)
+    c.line(10, 10, 29, 10, body_l); c.line(10, 10, 10, 29, body_l)
+    c.line(10, 29, 29, 29, body_d); c.line(29, 10, 29, 29, body_d)
+    # paw print: a pad and four toes, bright in the middle
+    paw_l, paw_m = (0xc8, 0xff, 0xdc), (0x4c, 0xd8, 0x8a)
+    c.disc(19.5, 23.5, 3.7, lambda x, y, d: paw_l if d < 1.8 else paw_m)
+    for tx, ty in ((13.5, 17.5), (17, 13.5), (22, 13.5), (25.5, 17.5)):
+        c.disc(tx, ty, 1.6, lambda x, y, d: paw_l if d < 0.7 else paw_m)
+    c.save('neural_menagerie_logo.png')
+
+
+def twilight_rematch():
+    """A glowing sigil disc in a twilight sky: a looping arrow round a gold crown, for a boss that comes back."""
+    c = Canvas((0x14, 0x10, 0x2c), (0x22, 0x1a, 0x44), dither=lambda x, y: (x * 7 + y * 3) % 11 == 0)
+    teal_l, teal_m, teal_d = (0xa8, 0xff, 0xe0), (0x3e, 0xd8, 0xa8), (0x1c, 0x86, 0x6c)
+    cx, cy = 19.5, 19.5
+    # sigil disc: a dark stone face with a bright rim
+    stone_l, stone_m = (0x3a, 0x2e, 0x5e), (0x2a, 0x20, 0x48)
+    c.disc(cx, cy, 15.5, lambda x, y, d: (teal_m if (x + y) % 2 else teal_l) if d > 14.5
+           else (stone_l if (x - cx) + (y - cy) < -6 else stone_m))
+    # looping arrow: three quarters of a ring, with its head at the gap
+    for y in range(40):
+        for x in range(40):
+            d = math.hypot(x - cx, y - cy)
+            a = math.degrees(math.atan2(y - cy, x - cx)) % 360
+            if 9.3 <= d < 11.6 and not (300 <= a < 360):
+                c.put(x, y, teal_l if d < 10.4 else teal_d)
+    for i in range(4):   # arrow head on the ring's right-hand end, pointing up into the gap
+        c.line(30 - i, 15 + i, 30 + i, 15 + i, teal_l if i < 2 else teal_m)
+    # gold crown in the middle
+    c.rect(14, 21, 25, 24, GOLD_M)
+    c.line(14, 24, 25, 24, GOLD_D)
+    for px in (14, 19, 20, 25):
+        c.line(px, 21, px, 16, GOLD_L)
+    for px, py in ((16, 19), (17, 18), (22, 18), (23, 19)):
+        c.put(px, py, GOLD_M)
+    c.put(14, 15, (0xff, 0x7a, 0x9c)); c.put(25, 15, (0xff, 0x7a, 0x9c)); c.rect(19, 15, 20, 15, teal_l)
+    # stars
+    for x, y in ((6, 6), (33, 5), (5, 30), (34, 34), (11, 35)):
+        c.put(x, y, (0xe8, 0xe0, 0xff), solid=False)
+    c.save('twilight_rematch_logo.png')
+
+
+for f in (magic_balance, realms, pack_tweaks, thaumaturge_opac, botania_ars, tooltip_fixes, molten_metals, ars_facio,
+          neural_menagerie, twilight_rematch):
     f()
 print('saved')
