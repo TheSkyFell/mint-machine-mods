@@ -1,5 +1,5 @@
 # CurseForge logos (placeholders)
 
-Pixel-art logos for the companion-mod projects first listed on CurseForge on 2026-12-03, plus Molten Metals (2026-12-07): a 40x40 grid in the style of
+Pixel-art logos for the companion-mod projects first listed on CurseForge on 2026-12-03, plus Molten Metals (2026-12-07) and Ars Facio (2026-12-13): a 40x40 grid in the style of
 the earlier ones (gold frame, dark outline, dithered background), scaled to 400x400. `logos.py` draws them (needs
 Pillow). They are placeholders until the art is commissioned.

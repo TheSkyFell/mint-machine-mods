@@ -1,4 +1,5 @@
-"""Placeholder pixel-art logos for the companion mods listed on CurseForge (six on 2026-12-03, Molten Metals on 2026-12-07)."""
+"""Placeholder pixel-art logos for the companion mods listed on CurseForge (six on 2026-12-03, Molten Metals on 2026-12-07,
+Ars Facio on 2026-12-13)."""
 import math
 
 from pxlib import Canvas, DARK, N
@@ -275,7 +276,54 @@ def molten_metals():
     c.save('molten_metals_logo.png')
 
 
+def ars_facio():
+    """A brass Create cog inside a glowing Ars spell circle, with a Source gem at its hub."""
+    c = Canvas((0x1c, 0x12, 0x2e), (0x2e, 0x1e, 0x48))
+    ring_l, ring_m, ring_d = (0xb4, 0xf6, 0xf0), (0x3c, 0xd0, 0xc8), (0x1e, 0x86, 0x8c)
+    rune = (0xe2, 0xa8, 0xff)
+    cx, cy = 19.5, 19.5
+    # spell circle: a double ring with rune marks between the rings (glow, not part of the outlined shape)
+    for y in range(40):
+        for x in range(40):
+            d = math.hypot(x - cx, y - cy)
+            a = math.atan2(y - cy, x - cx)
+            if 15.2 <= d < 16.2:
+                c.put(x, y, ring_m if (x + y) % 2 else ring_l, solid=False)
+            elif 12.6 <= d < 13.4:
+                c.put(x, y, ring_d, solid=False)
+            elif 13.4 <= d < 15.2 and int((a + math.pi) / (2 * math.pi) * 24) % 3 == 0 and (x * 3 + y) % 2 == 0:
+                c.put(x, y, rune, solid=False)
+    # brass cog: a disc with eight identical teeth (rotated blocks) and a hole round the hub
+    brass_l, brass_m, brass_d = (0xf6, 0xd0, 0x6e), (0xd2, 0x9a, 0x38), (0x8e, 0x5c, 0x1e)
 
-for f in (magic_balance, realms, pack_tweaks, thaumaturge_opac, botania_ars, tooltip_fixes, molten_metals):
+    def tooth(x, y):
+        for k in range(8):
+            t = k * math.pi / 4
+            r = (x - cx) * math.cos(t) + (y - cy) * math.sin(t)
+            w = -(x - cx) * math.sin(t) + (y - cy) * math.cos(t)
+            if 6.5 <= r <= 10.4 and abs(w) <= 1.9:
+                return True
+        return False
+
+    for y in range(40):
+        for x in range(40):
+            d = math.hypot(x - cx, y - cy)
+            if (d <= 7.6 or tooth(x, y)) and d >= 3.6:
+                s_ = (x - cx) + (y - cy)
+                shade = brass_l if s_ < -3 else (brass_d if s_ > 3 else brass_m)
+                c.put(x, y, shade)
+    # Source gem in the hub
+    gem_l, gem_m, gem_d = (0xff, 0xc8, 0xff), (0xd8, 0x5a, 0xe8), (0x8c, 0x2a, 0xa8)
+    for y in range(17, 23):
+        for x in range(17, 23):
+            if abs(x - cx) + abs(y - cy) <= 3.2:
+                c.put(x, y, gem_l if (x < cx and y < cy) else (gem_d if x > cx and y > cy else gem_m))
+    # sparkles
+    for x, y in ((6, 6), (33, 8), (5, 31), (34, 33), (20, 2)):
+        c.put(x, y, ring_l, solid=False)
+    c.save('ars_facio_logo.png')
+
+
+for f in (magic_balance, realms, pack_tweaks, thaumaturge_opac, botania_ars, tooltip_fixes, molten_metals, ars_facio):
     f()
 print('saved')
