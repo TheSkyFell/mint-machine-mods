@@ -1,0 +1,54 @@
+{
+  "name": "Boss Trophies",
+  "summary": "Bosses drop a trophy of themselves: a little model of the boss on a stand. Data files also give any mob a boss bar, more health and a set experience drop.",
+  "main": "Adventure and RPG",
+  "extra": [
+    "Cosmetic",
+    "Utility & QoL"
+  ],
+  "logo": "boss_trophies_logo.png",
+  "repo": "boss-trophies",
+  "license": "MIT",
+  "description": "<p>Bosses drop a trophy of themselves: a small stand with a little model of the boss on it, drawn the way a mob spawner draws its mob. And data files give any mob a boss bar like the Wither's, more health and a set experience drop.</p>\n<h3>Boss trophies</h3>\n<ul>\n<li>A boss drops its trophy when a player helped kill it (hit it in the last five seconds, the rule the game uses for player-only loot).</li>\n<li>Placed, the trophy faces you. Any pickaxe breaks it, and it keeps its boss.</li>\n<li>The Ender Dragon has no death drops, so its trophy goes to the nearest player when it fades out (into their inventory, or at their feet).</li>\n<li>Every trophy is in the Boss Trophies creative tab.</li>\n</ul>\n<p>Out of the box: the Wither, the Ender Dragon, the Elder Guardian and the Warden, and, when their mods are installed, L_Ender's Cataclysm's eight bosses, Bosses of Mass Destruction's four, Ars Nouveau's Wilden Chimera, Botania's Guardian of Gaia, The Undergarden's Forgotten Guardian, Friends &amp; Foes' Wildfire, Integrated Aether's four Keepers, and Thaumaturge's Eldritch Warden and Eldritch Golem. The Twilight Forest's bosses are left out because they drop trophies of their own.</p>\n<p>The list is an entity type tag, <code>#boss_trophies:drops_trophy</code>, so a datapack (or <code>kubejs/data</code>) can add or remove bosses.</p>\n<h3>Boss bars</h3>\n<p>Boss edit files, <code>data/&lt;namespace&gt;/boss_trophies/boss_edits/*.json</code>, give a mob a boss bar, raise its max health and set the experience it drops, for bosses and mini-bosses that have none. The bar's title is the mob's own name, so resource packs that restyle boss bars by name (such as Enhanced Boss Bars) can match it. The mod ships no edits of its own; the file format is in the README on GitHub.</p>\n<h3>Requirements</h3>\n<ul>\n<li>Minecraft 1.21.1, NeoForge 21.1</li>\n<li>Nothing else: boss mods are optional.</li>\n</ul>\n<p>Made for the Create: Mint &amp; Machine modpack, but it works in any pack. Source is on GitHub (MIT).</p>\n<h3>AI disclosure</h3>\n<p>This mod was made with AI. Its code was written by Claude, Anthropic's AI model, using Claude Code, under TheSkyFell's direction. TheSkyFell decided what it does, and it is being tested in the Create: Mint &amp; Machine modpack. This description was also written with Claude. The logo is placeholder pixel art, drawn by a script Claude wrote, until TheSkyFell can afford to commission an artist. The full source and its history are on GitHub.</p>\n",
+  "jar": {
+    "url": "https://raw.githubusercontent.com/TheSkyFell/boss-trophies/028bf01075cd43bf3932bef6fb9d7a86fff69e0e/boss_trophies-1.21.1-1.0.0.jar",
+    "fileName": "boss_trophies-1.21.1-1.0.0.jar",
+    "sha256": "f170f82217f86fc743b34773b784a6712389cdae4bc02aaa41ae5a7be242670d",
+    "size": 40850
+  },
+  "changelog": "<p>First release.</p>\n",
+  "relations": [
+    [
+      551586,
+      2
+    ],
+    [
+      941573,
+      2
+    ],
+    [
+      401955,
+      2
+    ],
+    [
+      1725641,
+      2
+    ],
+    [
+      379849,
+      2
+    ],
+    [
+      602059,
+      2
+    ],
+    [
+      1170826,
+      2
+    ],
+    [
+      1628024,
+      2
+    ]
+  ]
+}

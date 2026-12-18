@@ -1,0 +1,380 @@
+[
+  {
+    "url": "https://raw.githubusercontent.com/TheSkyFell/mintmachine-combat/1a7313c84375de6504b5a5122d09d5e2bc4a3cf4/mintmachine_combat-1.21.1-1.2.0.jar",
+    "fileName": "mintmachine_combat-1.21.1-1.2.0.jar",
+    "sha256": "7af330ccad1839fc98108f6303ac7fea6a941c412eb27b0ba88ed9cdd3684094",
+    "size": 18013,
+    "key": "combat",
+    "repo": "mintmachine-combat",
+    "projectId": 1828346,
+    "version": "1.2.0",
+    "previous": "1.0.3",
+    "changelog": "<p>Changes since 1.0.3:</p>\n<ul>\n<li>(1.1.0) Damage caps (<code>max_damage</code>): the most attack damage an item can reach, as its tooltip shows it. Bonuses from other code are trimmed first. By default the Aether's Zanite Sword (which grows stronger as it wears) and Deep Aether's Skyjade Sword are capped at 8.</li>\n<li>(1.1.0) Defaults for more gear: The Undergarden (Cloggrum Battleaxe 10, Froststeel armour 3 toughness per piece), Create: Creator's Sword and the Twilight Forest's Fiery armour.</li>\n<li>(1.2.0) Attack speed (<code>attack_speed</code>), set as the tooltip shows it. The five Creator's Swords swing at 1.7 and deal 7, 8, 9, 9 and 9.</li>\n</ul>\n",
+    "relations": [],
+    "clientOnly": false
+  },
+  {
+    "url": "https://raw.githubusercontent.com/TheSkyFell/mintmachine-economy/735db9bc4c0e81a144f39ea943018cba4dfc983e/mintmachine_economy-1.21.1-1.3.3.jar",
+    "fileName": "mintmachine_economy-1.21.1-1.3.3.jar",
+    "sha256": "36a508d2aa572aef9c37a976122542492b2ab872d44f378bf2365578665fdd33",
+    "size": 281777,
+    "key": "economy",
+    "repo": "mintmachine-economy",
+    "projectId": 1828339,
+    "version": "1.3.3",
+    "previous": "1.3.2",
+    "changelog": "<p>Changes since 1.3.2:</p>\n<ul>\n<li>While a player trades with an Engineer, Technician, Grocer or Arcanist, offers of items that player has never had show as out of stock. They come back when trading stops.</li>\n</ul>\n",
+    "relations": [
+      [
+        328085,
+        2
+      ],
+      [
+        1357603,
+        2
+      ],
+      [
+        889722,
+        3
+      ],
+      [
+        1058468,
+        3
+      ]
+    ],
+    "clientOnly": false
+  },
+  {
+    "url": "https://raw.githubusercontent.com/TheSkyFell/mintmachine-magic/9ae30c225a8457b668d798099f8de51b68ee5295/mintmachine_magic-1.21.1-1.3.1.jar",
+    "fileName": "mintmachine_magic-1.21.1-1.3.1.jar",
+    "sha256": "69d91bd557ef2cb0b905d599c42607a9be8aef8fbe6747756c2b63d92a0ff0c9",
+    "size": 65805,
+    "key": "magic",
+    "repo": "mintmachine-magic",
+    "projectId": 1848151,
+    "version": "1.3.1",
+    "previous": "1.2.2",
+    "changelog": "<p>Changes since 1.2.2:</p>\n<ul>\n<li>(1.3.0) A way into the Aether: a frame of the blocks in <code>aether:aether_portal_blocks</code>, lit by right-clicking it with an item from <code>mintmachine_magic:aether_portal_lighters</code> (not used up) by a player attuned with Astral Sorcery, while Source Jars within 8 blocks hold 40,000 Source, which flows into the portal. Settings: <code>config/mintmachine_magic/aether_portal.json</code>.</li>\n<li>(1.3.0) A way into the Undergarden: its own frame, lit with an item from <code>mintmachine_magic:undergarden_portal_lighters</code> by a player who has the Undergarden's Catalyst advancement, while Mana Pools within 8 blocks hold 1,000,000 mana, which is taken. Settings: <code>config/mintmachine_magic/undergarden_portal.json</code>.</li>\n<li>(1.3.0) Short of anything, nothing is used up and the player is told what's missing. Nobody outside creative goes into either dimension by any portal without that portal's advancement.</li>\n<li>(1.3.1) The Undergarden's lighter is kept by default (<code>use_up_lighter</code>). Portal messages go to chat, where they wrap, instead of one long line across the action bar.</li>\n</ul>\n",
+    "relations": [
+      [
+        309858,
+        2
+      ],
+      [
+        227639,
+        2
+      ],
+      [
+        1725641,
+        2
+      ],
+      [
+        328085,
+        2
+      ],
+      [
+        401955,
+        2
+      ],
+      [
+        1628024,
+        2
+      ],
+      [
+        1848150,
+        2
+      ],
+      [
+        255308,
+        2
+      ],
+      [
+        379849,
+        2
+      ],
+      [
+        241721,
+        2
+      ]
+    ],
+    "clientOnly": false
+  },
+  {
+    "url": "https://raw.githubusercontent.com/TheSkyFell/mintmachine-molten/2116e127305f06729e279a7ff3436606c85b729c/mintmachine_molten-1.21.1-1.1.0.jar",
+    "fileName": "mintmachine_molten-1.21.1-1.1.0.jar",
+    "sha256": "ccfc7b5fe88f16cc2e8456425313eb23b2378dcc0e6b5d22d90bfd06771b046f",
+    "size": 251009,
+    "key": "molten",
+    "repo": "mintmachine-molten",
+    "projectId": 1859954,
+    "version": "1.1.0",
+    "previous": "1.0.2",
+    "changelog": "<p>Changes since 1.0.2:</p>\n<ul>\n<li>Molten zirconium, cloggrum, froststeel, rogdorium, forgotten metal, stratus, noctite and wrought iron, with buckets and Create: Metallurgy melting and casting recipes.</li>\n<li>The Starmetal Block melts and casts too.</li>\n</ul>\n",
+    "relations": [
+      [
+        1007404,
+        3
+      ]
+    ],
+    "clientOnly": false
+  },
+  {
+    "url": "https://raw.githubusercontent.com/TheSkyFell/mintmachine-tweaks/76bfa864b5bf2aa6ff4adbbf9c50d8340a5de91c/mintmachine_tweaks-1.21.1-1.6.0.jar",
+    "fileName": "mintmachine_tweaks-1.21.1-1.6.0.jar",
+    "sha256": "07b17d6131f8aef8977853972baaa0ca8edb1b4587733634086046db0de4e83c",
+    "size": 181754,
+    "key": "tweaks",
+    "repo": "mintmachine-tweaks",
+    "projectId": 1848150,
+    "version": "1.6.0",
+    "previous": "1.4.0",
+    "changelog": "<p>Changes since 1.4.0:</p>\n<ul>\n<li>(1.4.1) Split the Atom's brinelogged block property is left out of every block: 841,806 fewer block states, so the game loads faster.</li>\n<li>(1.4.2) The Ring of Grudged bonus works through Accessories.</li>\n<li>(1.4.3) Tag edits add to the loaded tags instead of replacing them, so other mods' tag hooks (the Accessories Compatibility Layer, owo-lib, KubeJS) still run.</li>\n<li>(1.4.4) With Dynamic Lantern and the Accessories Compatibility Layer, players get one Lantern slot instead of two. Anything in the pack's Goggles slot counts as Create goggles.</li>\n<li>(1.4.5) The Aether's Invisibility Cloak makes the player visible again when it comes off. Tools debuffed by the Aether break Aether blocks at bare-hand pace, as intended.</li>\n<li>(1.4.6) Botania's Invisibility Cloak gives invisibility only while worn.</li>\n<li>(1.5.0) The pack's endgame: five Seals struck together at the Master Mint into the Sovereign, a statue of the player who made it, in their own skin. Striking one opens the recipes for the creative items (single player unless <code>config/mintmachine_tweaks/endgame.json</code> allows multiplayer).</li>\n<li>(1.6.0) Boss edit files (boss bars, health and experience for any mob) moved to their own mod, Boss Trophies. Their folder is now <code>data/&lt;namespace&gt;/boss_trophies/boss_edits/</code>.</li>\n</ul>\n",
+    "relations": [
+      [
+        288885,
+        2
+      ]
+    ],
+    "clientOnly": false
+  },
+  {
+    "url": "https://raw.githubusercontent.com/TheSkyFell/mintmachine-realms/97e896383512bf7a3969896498c7afffd72280d0/mintmachine_realms-1.21.1-1.3.0.jar",
+    "fileName": "mintmachine_realms-1.21.1-1.3.0.jar",
+    "sha256": "b1a3cc0f5d2ccb84b5ff7c06d9ec2f5c4e544076d7c259d42317f9201e76cd42",
+    "size": 75692,
+    "key": "realms",
+    "repo": "mintmachine-realms",
+    "projectId": 1848153,
+    "version": "1.3.0",
+    "previous": "1.2.1",
+    "changelog": "<p>Changes since 1.2.1:</p>\n<ul>\n<li>A portal to the Caving Dimension: an Andesite Casing frame lit with the Caving Key. The first trip carves a small lit room on the other side. Ships don't go through it.</li>\n</ul>\n",
+    "relations": [
+      [
+        1459079,
+        2
+      ],
+      [
+        1549100,
+        2
+      ],
+      [
+        1214409,
+        2
+      ],
+      [
+        1318310,
+        2
+      ],
+      [
+        328085,
+        2
+      ],
+      [
+        245755,
+        2
+      ],
+      [
+        309927,
+        2
+      ],
+      [
+        551586,
+        2
+      ]
+    ],
+    "clientOnly": false
+  },
+  {
+    "url": "https://raw.githubusercontent.com/TheSkyFell/sa-jetpack-curio-compat/43de3f676401817ff614722f342717ce6a7d9418/sa_jetpack_curio_compat-1.21.1-1.3.0.jar",
+    "fileName": "sa_jetpack_curio_compat-1.21.1-1.3.0.jar",
+    "sha256": "a46539ebda54d9959abff8ad1f5dd1f4c7a477dc9481baa500c7fac94bf5c01e",
+    "size": 33132,
+    "key": "jetpack",
+    "repo": "sa-jetpack-curio-compat",
+    "projectId": 1828365,
+    "version": "1.3.0",
+    "previous": "1.1.0",
+    "changelog": "<p>Changes since 1.1.0:</p>\n<ul>\n<li>Jetpacks go in their own Curios Jetpack slot instead of the Body slot, next to the Tank slot.</li>\n<li>With the Accessories Compatibility Layer installed, the slots come with Accessories slot files (sizes, icons and groups).</li>\n<li>(1.2.0 moved the slots to Accessories; 1.3.0 goes back to Curios.)</li>\n</ul>\n",
+    "relations": [
+      [
+        1557303,
+        5
+      ],
+      [
+        1026647,
+        2
+      ],
+      [
+        309927,
+        3
+      ],
+      [
+        466792,
+        3
+      ],
+      [
+        1315611,
+        2
+      ]
+    ],
+    "clientOnly": false
+  },
+  {
+    "url": "https://raw.githubusercontent.com/TheSkyFell/neural-menagerie/a922d262642f8b86b62fbbfb6c0ad6cb51690abb/neural_menagerie-1.21.1-1.1.0.jar",
+    "fileName": "neural_menagerie-1.21.1-1.1.0.jar",
+    "sha256": "0386bd3179e301437e4d860800371e2c504111346c46e25f2a39768f34309836",
+    "size": 91841,
+    "key": "neural",
+    "repo": "neural-menagerie",
+    "projectId": 1873036,
+    "version": "1.1.0",
+    "previous": "1.0.0",
+    "changelog": "<p>Changes since 1.0.0:</p>\n<ul>\n<li>26 new data models for mobs of The Aether, Deep Aether, The Undergarden and Create Riftborne.</li>\n<li>The Vanilla Backport mobs' models load only when Vanilla Backport is installed.</li>\n</ul>\n",
+    "relations": [
+      [
+        551586,
+        2
+      ],
+      [
+        627986,
+        2
+      ],
+      [
+        1628024,
+        2
+      ],
+      [
+        1071657,
+        2
+      ],
+      [
+        602059,
+        2
+      ],
+      [
+        243121,
+        2
+      ],
+      [
+        941573,
+        2
+      ],
+      [
+        1725641,
+        2
+      ],
+      [
+        401955,
+        2
+      ],
+      [
+        309858,
+        2
+      ],
+      [
+        560363,
+        2
+      ],
+      [
+        821483,
+        2
+      ],
+      [
+        1038106,
+        2
+      ],
+      [
+        1399928,
+        2
+      ],
+      [
+        1212197,
+        2
+      ],
+      [
+        892827,
+        2
+      ],
+      [
+        227639,
+        2
+      ],
+      [
+        417430,
+        2
+      ],
+      [
+        552574,
+        3
+      ],
+      [
+        255308,
+        2
+      ],
+      [
+        852465,
+        2
+      ],
+      [
+        379849,
+        2
+      ],
+      [
+        1694600,
+        2
+      ]
+    ],
+    "clientOnly": false
+  },
+  {
+    "url": "https://raw.githubusercontent.com/TheSkyFell/tooltip-thread-fixes/ebb1de0ead7ae12a7fba1287ae5a109ace6843f4/tooltip_thread_fixes-1.21.1-1.0.6.jar",
+    "fileName": "tooltip_thread_fixes-1.21.1-1.0.6.jar",
+    "sha256": "f27782b0646f6214d214b75b8eda4c9f00ff34959fddcf10e7de953a02e89056",
+    "size": 22055,
+    "key": "tooltip",
+    "repo": "tooltip-thread-fixes",
+    "projectId": 1848137,
+    "version": "1.0.6",
+    "previous": "1.0.3",
+    "changelog": "<p>Changes since 1.0.3:</p>\n<ul>\n<li>(1.0.4) Accessories' slot attributes are made ahead of time on the main thread too, like Curios'.</li>\n<li>(1.0.5) Stops a start-up crash, \"Duplicate client extensions registration for ...\", when a mod registers a block's, item's, mob effect's or fluid type's client extensions twice with the same class (seen for Create's belt with Create Aeronautics: Gadgets &amp; Gizmos 2.2.3).</li>\n<li>(1.0.6) The Undergarden 0.9.7's Infuser page in JEI shows its recipes again: it showed none once a pack added an item infusing recipe.</li>\n</ul>\n",
+    "relations": [
+      [
+        1766519,
+        2
+      ],
+      [
+        676721,
+        2
+      ],
+      [
+        309927,
+        2
+      ],
+      [
+        445274,
+        2
+      ],
+      [
+        1725641,
+        2
+      ],
+      [
+        938917,
+        2
+      ],
+      [
+        1537945,
+        2
+      ],
+      [
+        379849,
+        2
+      ],
+      [
+        238222,
+        2
+      ]
+    ],
+    "clientOnly": true
+  }
+]

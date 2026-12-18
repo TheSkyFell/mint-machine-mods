@@ -1,5 +1,5 @@
 """Placeholder pixel-art logos for the companion mods listed on CurseForge (six on 2026-12-03, Molten Metals on 2026-12-07,
-Ars Facio on 2026-12-13, Neural Menagerie and Twilight Rematch later on 2026-12-13)."""
+Ars Facio on 2026-12-13, Neural Menagerie and Twilight Rematch later on 2026-12-13, Boss Trophies on 2026-12-18)."""
 import math
 
 from pxlib import Canvas, DARK, N
@@ -386,7 +386,54 @@ def twilight_rematch():
     c.save('twilight_rematch_logo.png')
 
 
+def boss_trophies():
+    """A trophy on its blackstone stand with a gold top: a horned skull with glowing eyes, under a boss bar."""
+    c = Canvas((0x2a, 0x0e, 0x12), (0x44, 0x16, 0x1c), dither=lambda x, y: (x * 3 + y * 5) % 9 == 0)
+    stone_l, stone_m, stone_d = (0x5a, 0x55, 0x62), (0x3a, 0x36, 0x42), (0x24, 0x21, 0x2a)
+    bone_l, bone_m, bone_d = (0xf2, 0xec, 0xdc), (0xcf, 0xc6, 0xae), (0x9a, 0x90, 0x7a)
+    horn_l, horn_d = (0xb8, 0xae, 0x96), (0x7a, 0x70, 0x5e)
+    eye, eye_glow = (0xff, 0x4a, 0x3a), (0xff, 0xb0, 0x60)
+    bar_l, bar_d, bar_empty = (0xe8, 0x5c, 0xf0), (0xa0, 0x2c, 0xb0), (0x3c, 0x14, 0x40)
+    # boss bar across the top
+    c.rect(8, 6, 31, 8, DARK)
+    c.rect(9, 7, 24, 7, bar_l)
+    c.rect(25, 7, 30, 7, bar_empty)
+    for x in range(9, 31, 4):
+        c.put(x, 8, bar_d if x < 25 else bar_empty)
+    # stand: a dark plinth with a gold top
+    c.rect(9, 30, 30, 34, stone_m)
+    c.rect(9, 30, 30, 30, stone_l)
+    c.rect(9, 34, 30, 34, stone_d)
+    c.rect(30, 30, 30, 34, stone_d)
+    c.rect(11, 28, 28, 29, GOLD_M)
+    c.rect(11, 28, 28, 28, GOLD_L)
+    c.rect(28, 28, 28, 29, GOLD_D)
+    # skull
+    c.disc(19.5, 18.5, 6.6, lambda x, y, d: bone_l if (x < 19 and y < 18) else (bone_d if d > 5.6 else bone_m))
+    c.rect(15, 22, 24, 27, bone_m)
+    c.rect(15, 22, 16, 27, bone_l)
+    c.rect(23, 22, 24, 27, bone_d)
+    for x in (17, 19, 21):
+        c.rect(x, 25, x, 27, DARK)
+    # eyes and nose
+    c.rect(15, 18, 17, 20, DARK)
+    c.rect(22, 18, 24, 20, DARK)
+    c.put(16, 19, eye)
+    c.put(23, 19, eye)
+    c.put(16, 18, eye_glow, solid=False)
+    c.put(23, 18, eye_glow, solid=False)
+    c.rect(19, 21, 20, 22, DARK)
+    # horns curling up and out
+    for i, (x, y) in enumerate(((13, 15), (12, 14), (11, 13), (10, 11), (10, 10), (11, 9))):
+        c.put(x, y, horn_l if i < 3 else horn_d)
+        c.put(x + 1, y, horn_d)
+    for i, (x, y) in enumerate(((26, 15), (27, 14), (28, 13), (29, 11), (29, 10), (28, 9))):
+        c.put(x, y, horn_d if i < 3 else horn_l)
+        c.put(x - 1, y, horn_l)
+    c.save('boss_trophies_logo.png')
+
+
 for f in (magic_balance, realms, pack_tweaks, thaumaturge_opac, botania_ars, tooltip_fixes, molten_metals, ars_facio,
-          neural_menagerie, twilight_rematch):
+          neural_menagerie, twilight_rematch, boss_trophies):
     f()
 print('saved')
