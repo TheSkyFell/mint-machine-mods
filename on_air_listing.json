@@ -1,0 +1,25 @@
+{
+ "name": "On Air",
+ "summary": "Players who record or stream show a red [REC] or [LIVE] tag next to their name: above their head, in chat and in the tab list. Turn it on with /rec, /live, a keybind or the pause menu.",
+ "main": "Server Utility",
+ "extra": [
+  "Utility & QoL"
+ ],
+ "logo": "on_air_logo.png",
+ "repo": "on-air",
+ "license": "MIT",
+ "description": "<p>On Air lets players who record or stream show a red <strong>[REC]</strong> or <strong>[LIVE]</strong> tag next to their name, so everyone else knows and can choose what they say and do nearby.</p>\n<h3>Turning it on and off</h3>\n<ul>\n<li><code>/rec</code> turns the [REC] tag on, or off if it's already on. <code>/live</code> does the same for [LIVE].</li>\n<li><code>/rec on</code> and <code>/live on</code> switch it on; <code>/rec off</code> and <code>/live off</code> turn any tag off.</li>\n<li>The pause menu has an <strong>On Air</strong> button in its top-left corner that shows your tag and switches Off → [REC] → [LIVE] → Off. It sits away from the menu's own buttons, so it doesn't collide with mods that rearrange them.</li>\n<li>Two keybinds, Toggle [REC] tag and Toggle [LIVE] tag, are under \"On Air\" in Controls, unbound by default.</li>\n<li>Every player can use them; no operator rights needed.</li>\n</ul>\n<h3>Where the tag shows</h3>\n<ul>\n<li>Above the player's head, after their name.</li>\n<li>In chat, after their name in everything they say and in join, leave and death messages. Hovering over it explains what it means.</li>\n<li>In the tab list.</li>\n<li>A chat announcement when someone turns a tag on or off (\"[REC] Steve is now recording\"). This can be switched off in the config.</li>\n</ul>\n<p>The tag stays on until the player turns it off, through death, logging out and server restarts, and a player who joins with it still on gets a reminder of how to turn it off. Forgetting to turn it off only leaves a harmless false warning; a tag that dropped on its own could leave people recorded without knowing.</p>\n<h3>Server only, or both sides</h3>\n<ul>\n<li>On both server and clients: everything above.</li>\n<li>On the server only: players without the mod can still join. They see the tag in chat and the tab list, but not above heads, and they type the commands instead of using the button or keybinds.</li>\n</ul>\n<h3>Config</h3>\n<ul>\n<li><code>config/on_air-common.toml</code> (server): <code>announce</code>, the chat announcement, on by default.</li>\n<li><code>config/on_air-client.toml</code> (each player): <code>pause_button</code>, which corner the button sits in, or <code>HIDDEN</code>.</li>\n</ul>\n<h3>Requirements</h3>\n<ul>\n<li>Minecraft 1.21.1, NeoForge 21.1</li>\n<li>Nothing else.</li>\n</ul>\n<p>Made for the Create: Mint &amp; Machine modpack, but it works in any pack. Source is on GitHub (MIT).</p>\n<h3>AI disclosure</h3>\n<p>This mod was made with AI. Its code was written by Claude, Anthropic's AI model, using Claude Code, under TheSkyFell's direction. TheSkyFell decided what it does. Claude tested it on a dedicated server and a game client, and it is being tested in the Create: Mint &amp; Machine modpack. This description was also written with Claude. The logo is placeholder pixel art, drawn by a script Claude wrote, until TheSkyFell can afford to commission an artist. The full source and its history are on GitHub.</p>\n",
+ "jar": {
+  "url": "https://raw.githubusercontent.com/TheSkyFell/on-air/cd67105df6d588582505e4f12e357e5fb11aaba7/on_air-1.21.1-1.0.0.jar",
+  "fileName": "on_air-1.21.1-1.0.0.jar",
+  "sha256": "48d8a8cf308bfd10614afb8452a471efae93d2cc4a3328272e0aac39716a682d",
+  "size": 24146
+ },
+ "display": "On Air 1.0.0 (NeoForge 1.21.1)",
+ "env": [
+  "Client",
+  "Server"
+ ],
+ "changelog": "<p>First release.</p>\n",
+ "relations": []
+}

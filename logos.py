@@ -1,5 +1,5 @@
 """Placeholder pixel-art logos for the companion mods listed on CurseForge (six on 2026-12-03, Molten Metals on 2026-12-07,
-Ars Facio on 2026-12-13, Neural Menagerie and Twilight Rematch later on 2026-12-13, Boss Trophies on 2026-12-18)."""
+Ars Facio on 2026-12-13, Neural Menagerie and Twilight Rematch later on 2026-12-13, Boss Trophies and On Air on 2026-12-18)."""
 import math
 
 from pxlib import Canvas, DARK, N
@@ -433,7 +433,56 @@ def boss_trophies():
     c.save('boss_trophies_logo.png')
 
 
+def on_air():
+    """A film camera with a red recording light, over a red "REC" badge with its dot."""
+    c = Canvas((0x16, 0x1a, 0x2e), (0x26, 0x2c, 0x4a), dither=lambda x, y: (x + 2 * y) % 5 == 0)
+    body_l, body_m, body_d = (0x6a, 0x70, 0x80), (0x46, 0x4b, 0x5a), (0x2c, 0x30, 0x3c)
+    reel_l, reel_m, reel_d = (0xb4, 0xba, 0xc6), (0x86, 0x8c, 0x9a), (0x5a, 0x60, 0x6e)
+    red_l, red_m, red_d = (0xff, 0x6a, 0x64), (0xe0, 0x22, 0x2a), (0x98, 0x12, 0x1a)
+    glass_l, glass_d = (0x9c, 0xd8, 0xf0), (0x3a, 0x6c, 0x8a)
+    # two film reels on top
+    for cx in (11.5, 20.5):
+        c.disc(cx, 10.5, 4.2, lambda x, y, d: reel_d if d > 3.4 else (reel_l if (x < cx and y < 10.5) else reel_m))
+        c.rect(int(cx), 10, int(cx) + 1, 11, DARK)
+    # camera body
+    c.rect(7, 15, 25, 26, body_m)
+    c.rect(7, 15, 25, 15, body_l)
+    c.rect(7, 15, 7, 26, body_l)
+    c.rect(7, 26, 25, 26, body_d)
+    c.rect(25, 15, 25, 26, body_d)
+    # lens hood flaring out to the right, glass at the front
+    c.rect(26, 18, 28, 23, body_d)
+    c.rect(29, 16, 32, 25, body_m)
+    c.rect(29, 16, 32, 16, body_l)
+    c.rect(29, 25, 32, 25, body_d)
+    c.rect(32, 17, 32, 24, glass_d)
+    c.put(32, 18, glass_l)
+    c.put(32, 19, glass_l)
+    # the recording light
+    c.disc(11.0, 19.0, 1.7, lambda x, y, d: red_l if (x <= 10 and y <= 18) else red_m)
+    c.put(13, 18, (0xff, 0xa0, 0x90), solid=False)
+    # badge: a red pill with a white dot and REC
+    c.rect(8, 29, 31, 35, red_m)
+    c.rect(9, 29, 30, 29, red_l)
+    c.rect(9, 35, 30, 35, red_d)
+    for y in (29, 35):
+        c.put(8, y, None, solid=False)
+        c.put(31, y, None, solid=False)
+    c.shape.discard((8, 29)); c.shape.discard((31, 29)); c.shape.discard((8, 35)); c.shape.discard((31, 35))
+    c.disc(12.5, 32.0, 1.6, lambda x, y, d: WHITE)
+    font = {'R': ('###', '#.#', '##.', '#.#', '#.#'), 'E': ('###', '#..', '##.', '#..', '###'),
+            'C': ('###', '#..', '#..', '#..', '###')}
+    x0 = 17
+    for ch in 'REC':
+        for dy, row in enumerate(font[ch]):
+            for dx, v in enumerate(row):
+                if v == '#':
+                    c.put(x0 + dx, 30 + dy, WHITE)
+        x0 += 4
+    c.save('on_air_logo.png')
+
+
 for f in (magic_balance, realms, pack_tweaks, thaumaturge_opac, botania_ars, tooltip_fixes, molten_metals, ars_facio,
-          neural_menagerie, twilight_rematch, boss_trophies):
+          neural_menagerie, twilight_rematch, boss_trophies, on_air):
     f()
 print('saved')
