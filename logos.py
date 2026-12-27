@@ -1,5 +1,6 @@
 """Placeholder pixel-art logos for the companion mods listed on CurseForge (six on 2026-12-03, Molten Metals on 2026-12-07,
-Ars Facio on 2026-12-13, Neural Menagerie and Twilight Rematch later on 2026-12-13, Boss Trophies and On Air on 2026-12-18)."""
+Ars Facio on 2026-12-13, Neural Menagerie and Twilight Rematch later on 2026-12-13, Boss Trophies and On Air on 2026-12-18, Lean Gears and
+Octo Arms Utility on 2026-12-27)."""
 import math
 
 from pxlib import Canvas, DARK, N
@@ -482,7 +483,73 @@ def on_air():
     c.save('on_air_logo.png')
 
 
+def lean_gears():
+    """A big andesite cog meshed with a small brass one, and a feather drifting off: gears that weigh nothing."""
+    c = Canvas((0x14, 0x2e, 0x2a), (0x1f, 0x44, 0x3d))
+    st_l, st_m, st_d = (0xc3, 0xc8, 0xc2), (0x93, 0x9a, 0x94), (0x5f, 0x67, 0x62)
+
+    def cog(cx, cy, r, teeth, l, m, d, turn=0.0):
+        for y in range(N):
+            for x in range(N):
+                dist = math.hypot(x - cx, y - cy)
+                a = (math.atan2(y - cy, x - cx) + turn) / (2 * math.pi) * teeth % 1
+                if dist > r + (2.2 if a < 0.5 else 0) or dist < r * 0.24:
+                    continue
+                lit = (x - cx) + (y - cy)
+                col = m if r * 0.5 < dist < r * 0.72 else (l if lit < -r * 0.35 else (d if lit > r * 0.6 else m))
+                if r * 0.42 < dist < r * 0.5:
+                    col = d
+                c.put(x, y, col)
+    cog(15.5, 23.5, 9.5, 10, st_l, st_m, st_d)
+    cog(29.0, 30.0, 3.6, 6, GOLD_L, GOLD_M, GOLD_D, 0.4)
+    # the feather: a curved quill with vanes on both sides
+    mint, mint_d = (0xb8, 0xf5, 0xdc), (0x6f, 0xd0, 0xa8)
+    for i in range(57):
+        i /= 4
+        x, y = 34 - i * 0.95, 6 + i * 0.78 + (i * i) * 0.012
+        w = 3.4 if 3 <= i <= 9 else (2.2 if 1 <= i <= 11 else 0)
+        for k in range(1, int(w * 2) + 1):
+            c.put(round(x - k * 0.25), round(y - k * 0.45), WHITE)
+            c.put(round(x + k * 0.25), round(y + k * 0.45), mint)
+    for i in range(57):
+        i /= 4
+        c.put(round(34 - i * 0.95), round(6 + i * 0.78 + (i * i) * 0.012), mint_d)
+    c.save('lean_gears_logo.png')
+
+
+def octo_arms_utility():
+    """Two copper mechanical arms out of a round tank: one holds a blueprint, the other a block, with air bubbles."""
+    c = Canvas((0x12, 0x24, 0x3e), (0x1c, 0x37, 0x5a))
+    cu_l, cu_m, cu_d = (0xf0, 0x9a, 0x62), (0xc4, 0x6b, 0x3c), (0x87, 0x45, 0x26)
+    # segmented arms, thick at the tank
+    for sign in (-1, 1):
+        for i in range(60):
+            t = i / 59
+            x = 19.5 + sign * (4 + 9.5 * math.sin(t * math.pi * 0.62))
+            y = 28 - 15 * t + 3 * math.sin(t * math.pi)
+            r = 2.3 - 1.0 * t
+            seg = int(t * 11) % 2
+            c.disc(x, y, r, lambda px, py, d, x=x, seg=seg: cu_l if px < x - 0.5 else (cu_m if seg else cu_d))
+    # the tank
+    c.disc(19.5, 28.5, 6.2, lambda x, y, d: GOLD_D if d > 5 else (GOLD_L if (x < 18 and y < 28) else GOLD_M))
+    c.disc(19.5, 28.5, 3.0, lambda x, y, d: (0x9c, 0xe4, 0xf4) if (x < 19 and y < 28) else (0x4a, 0xa6, 0xcc))
+    # blueprint
+    c.rect(5, 6, 14, 13, (0x2f, 0x6f, 0xd0))
+    c.rect(5, 6, 14, 6, (0x7f, 0xb2, 0xf4))
+    for a, b, x, y in ((7, 8, 12, 8), (7, 11, 12, 11), (7, 8, 7, 11), (12, 8, 12, 11)):
+        c.line(a, b, x, y, WHITE)
+    # block
+    c.rect(25, 6, 33, 13, (0xb0, 0x86, 0x50))
+    c.rect(25, 6, 33, 6, (0xd6, 0xae, 0x74))
+    c.rect(33, 7, 33, 13, (0x7c, 0x5a, 0x32))
+    c.line(25, 10, 32, 10, (0x7c, 0x5a, 0x32))
+    c.line(29, 7, 29, 9, (0x7c, 0x5a, 0x32))
+    for x, y in ((19, 17), (21, 13), (18, 9), (20, 5)):
+        c.put(x, y, (0xd8, 0xf6, 0xff), solid=False)
+    c.save('octo_arms_utility_logo.png')
+
+
 for f in (magic_balance, realms, pack_tweaks, thaumaturge_opac, botania_ars, tooltip_fixes, molten_metals, ars_facio,
-          neural_menagerie, twilight_rematch, boss_trophies, on_air):
+          neural_menagerie, twilight_rematch, boss_trophies, on_air, lean_gears, octo_arms_utility):
     f()
 print('saved')

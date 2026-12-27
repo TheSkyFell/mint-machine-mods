@@ -1,0 +1,37 @@
+{
+ "name": "Lean Gears",
+ "summary": "Makes Create: Gears n' Kinetics' part swapping cost almost nothing: less memory used, faster world generation and fewer late frames in packs that have it. Changes nothing else.",
+ "main": "Performance",
+ "extra": [
+  "Create"
+ ],
+ "logo": "lean_gears_logo.png",
+ "repo": null,
+ "license": "All Rights Reserved",
+ "description": "<p>Lean Gears is a small companion for packs that have <strong>Create: Gears n' Kinetics</strong>. It makes that mod's part swapping cost almost nothing and changes nothing else. On its own, or next to a version of Gears n' Kinetics it doesn't know, it does nothing at all.</p>\n<h3>What it's for</h3>\n<p>Gears n' Kinetics takes over a few parts from Design n' Decor and Dreams n' Desires. To do that it hooks some of the game's busiest methods, such as the one that asks what block is at a spot. Each of those hooks makes a small throwaway object every time it's called. In a large pack that was about half of all the memory the game went through, and clearing it up again costs time and late frames.</p>\n<p>Lean Gears puts six hooks of its own in the same places. They ask Gears n' Kinetics for the same swaps and get the same answers, without the throwaway objects.</p>\n<h3>Measured</h3>\n<p>A test server with Create, Gears n' Kinetics, Dreams n' Desires and Design n' Decor, making 1,264 chunks, once each way:</p>\n<ul>\n<li>Time: 79 s without Lean Gears, 72 s with it.</li>\n<li>Memory used per chunk for terrain surfaces: 3.90 MB without, 0.26 MB with.</li>\n<li>Memory used per chunk for trees, ores and other features: 3.67 MB without, 1.32 MB with.</li>\n</ul>\n<p>What your pack gains depends on what else is in it.</p>\n<h3>How it stays safe</h3>\n<ul>\n<li>It only works with the Gears n' Kinetics it was written for, <strong>1.0m</strong>. It checks this when the game starts. With any other version it stands aside and says so in the log.</li>\n<li>All six hooks are replaced, or none.</li>\n<li><code>/leangears</code> (operators) shows whether it has taken over and how many hooks, blocks and items are involved.</li>\n<li>Adding <code>-Dleangears.off=true</code> to the Java arguments turns it off.</li>\n</ul>\n<h3>Requirements</h3>\n<ul>\n<li>Minecraft 1.21.1, NeoForge 21.1.200 or later</li>\n<li>Create: Gears n' Kinetics 1.0m, or it has nothing to do</li>\n</ul>\n<p>It adds no blocks or items and saves on the side it's installed on. Lean Gears is unofficial: Gears n' Kinetics belongs to its author, and none of its code is included here. If something goes wrong with Lean Gears installed, please report it here first.</p>\n<h3>AI disclosure</h3>\n<p>This mod was made with AI. Its code was written by Claude, Anthropic's AI model, using Claude Code, under TheSkyFell's direction. TheSkyFell decided what it does. Claude tested it on a server, and it is being tested in the Create: Mint &amp; Machine modpack. This description was also written with Claude. The logo is placeholder pixel art, drawn by a script Claude wrote, until TheSkyFell can afford to commission an artist.</p>\n",
+ "display": "Lean Gears 0.1.0 (NeoForge 1.21.1)",
+ "relations": [
+  {
+   "id": 1166576,
+   "type": "required",
+   "name": "Create: Gears n' Kinetics"
+  },
+  {
+   "id": 328085,
+   "type": "optional",
+   "name": "Create"
+  }
+ ],
+ "changelog": "<p>First release.</p>\n",
+ "env": [
+  "Client",
+  "Server"
+ ],
+ "jar": {
+  "url": "jars/leangears-0.1.0+mc1.21.1.jar",
+  "fileName": "leangears-0.1.0+mc1.21.1.jar",
+  "sha256": "cc5e92ddf4de382d7e43bcdcd36e1f109f2d6bc7ef2fa779dff01aa02e9fdfc9",
+  "size": 22736
+ },
+ "logo_sha256": "833a027b3fe883ab39d5b893a4671b3310a67accee34b0e019e078a550be757a"
+}

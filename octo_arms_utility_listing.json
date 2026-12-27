@@ -1,0 +1,57 @@
+{
+ "name": "Octo Arms Utility",
+ "summary": "An unofficial add-on for Create: Octo Arms. Worn Tentacle Rigs refill their Air from your backtanks and backpacks, and a Schematic Arm builds Create schematics block by block as you stand there.",
+ "main": "Create",
+ "extra": [
+  "Utility & QoL"
+ ],
+ "logo": "octo_arms_utility_logo.png",
+ "repo": "octo-arms-utility",
+ "license": "MIT",
+ "description": "<p>Octo Arms Utility adds two things to the Tentacle Rigs of <strong>Create: Octo Arms</strong>: Air that refills itself, and an arm that builds your Create schematics. It's an unofficial add-on; Octo Arms is SenDeliver's mod.</p>\n<h3>Air refill</h3>\n<p>About once a second, a worn Rig takes Air from your other air sources:</p>\n<ul>\n<li>backtanks in armor or accessory slots;</li>\n<li>the Pressurized Air upgrades of worn Sophisticated Backpacks (with Create: Sophisticated Air Tank).</li>\n</ul>\n<p>Air moves one for one, the emptiest source first, up to 10 a second.</p>\n<h3>Schematic Arm</h3>\n<ul>\n<li>Craft it from a Schematic and Quill, two Precision Mechanisms, a Mechanical Arm and a Brass Casing, then craft it together with a Rig to fit it. The Rig keeps its Air, enchantments and settings. Craft the fitted Rig alone to take the Arm off.</li>\n<li>Wear the Rig, hold a deployed Create schematic and press <strong>Ctrl + B</strong>. The Rig places the blocks within its Reach, one every 4 ticks, for 1 Air each.</li>\n<li>Blocks come from your inventory, then your backpacks. Servers can also allow nearby containers.</li>\n<li>It never breaks a block. A different block in the way is left and counted, and belts are left to a Schematicannon.</li>\n<li>Blocks go in as if you placed them yourself, so claims, spawn protection and adventure mode apply.</li>\n<li>The top left of the screen shows the progress and the items you're short of. Press the key again to stop.</li>\n</ul>\n<h3>Server settings</h3>\n<p><code>octo_arms_utility-server.toml</code> turns the refill and the building on or off, and sets their speed, Air cost, item sources and the largest schematic (50,000 blocks by default).</p>\n<h3>Requirements</h3>\n<ul>\n<li>Minecraft 1.21.1, NeoForge 21.1</li>\n<li>Create 6.0.10 or later (below 6.1)</li>\n<li>Create: Octo Arms 1.8 (2.0, in beta, is untested)</li>\n<li>Optional: Curios (or Accessories with its Curios layer), Sophisticated Backpacks, Create: Sophisticated Air Tank, Open Parties and Claims</li>\n</ul>\n<p>Needed on both the server and the client. Made for the Create: Mint &amp; Machine modpack, but it works in any pack. Source is on GitHub (MIT).</p>\n<h3>AI disclosure</h3>\n<p>This mod was made with AI. Its code was written by Claude, Anthropic's AI model, using Claude Code, under TheSkyFell's direction. TheSkyFell decided what it does. Claude tested it on a server, and it is being tested in the Create: Mint &amp; Machine modpack. This description was also written with Claude. The logo is placeholder pixel art, drawn by a script Claude wrote, until TheSkyFell can afford to commission an artist. The full source and its history are on GitHub.</p>\n",
+ "display": "Octo Arms Utility 1.0.0 (NeoForge 1.21.1)",
+ "relations": [
+  {
+   "id": 328085,
+   "type": "required",
+   "name": "Create"
+  },
+  {
+   "id": 1741356,
+   "type": "required",
+   "name": "Create: Octo Arms"
+  },
+  {
+   "id": 309927,
+   "type": "optional",
+   "name": "Curios API"
+  },
+  {
+   "id": 422301,
+   "type": "optional",
+   "name": "Sophisticated Backpacks"
+  },
+  {
+   "id": 1678915,
+   "type": "optional",
+   "name": "Create: Sophisticated Air Tank"
+  },
+  {
+   "id": 636608,
+   "type": "optional",
+   "name": "Open Parties and Claims"
+  }
+ ],
+ "changelog": "<p>First release.</p>\n",
+ "env": [
+  "Client",
+  "Server"
+ ],
+ "jar": {
+  "url": "https://raw.githubusercontent.com/TheSkyFell/octo-arms-utility/05219b019e64ecc8937453b30af6ba37f8771cf0/octo_arms_utility-1.21.1-1.0.0.jar",
+  "fileName": "octo_arms_utility-1.21.1-1.0.0.jar",
+  "sha256": "de3bd97e4fd99c502363b421f465d8e059a9806f43f77b0e10f9e1a1b80171f9",
+  "size": 64640
+ },
+ "logo_sha256": "335bb22634086f860e07e28f196fb9cf334cfa1c0a1475a627772c3543d9f3b0"
+}
