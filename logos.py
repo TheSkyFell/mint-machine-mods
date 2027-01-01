@@ -549,7 +549,88 @@ def octo_arms_utility():
     c.save('octo_arms_utility_logo.png')
 
 
+def grudge():
+    """A horned monster's face with a healed scar through one eye, and the tally it keeps."""
+    c = Canvas((0x1c, 0x10, 0x22), (0x2a, 0x18, 0x32))
+    skin, lite, shade = (0x5f, 0x7f, 0x63), (0x7f, 0xa0, 0x7c), (0x42, 0x5b, 0x4a)
+    bone, bone_d = (0xe8, 0xdc, 0xbc), (0xb5, 0xa3, 0x7c)
+    for y in range(11, 28):
+        w = 9 if y < 21 else 9 - (y - 20) // 2
+        for x in range(20 - w, 20 + w):
+            c.put(x, y, lite if x < 20 - w + 3 else shade if x >= 20 + w - 3 else skin)
+    for i, (dx, dy) in enumerate(((9, 12), (10, 11), (11, 10), (12, 9), (12, 8), (12, 7), (11, 6))):
+        for s in (-1, 1):
+            x = 20 + s * dx - (1 if s > 0 else 0)
+            c.put(x, dy, bone if i > 1 else bone_d)
+            c.put(x, dy + 1, bone_d)
+            c.put(x - s, dy + 1, bone_d if i < 3 else bone)
+    for x in range(13, 27):
+        c.put(x, 15 + (0 if x in (19, 20) else 0), shade)
+    for x in range(13, 18):
+        c.put(x, 14 + (x - 13) // 2, DARK)
+        c.put(39 - x, 14 + (x - 13) // 2, DARK)
+    for x in (14, 15, 16):
+        c.put(x, 17, (0xff, 0xb0, 0x30))
+        c.put(x, 18, (0xe0, 0x5a, 0x20))
+    for x in (23, 24, 25):
+        c.put(x, 17, (0xc8, 0xc8, 0xd0))
+        c.put(x, 18, (0x90, 0x90, 0x9c))
+    for i in range(11):
+        c.put(26 - i // 3, 12 + i, (0xd8, 0x8c, 0x86))
+    for x in range(15, 25):
+        c.put(x, 23, DARK)
+    for x in (16, 23):
+        c.put(x, 22, bone)
+        c.put(x, 21, bone_d)
+    for i in range(4):
+        c.line(10 + i * 4, 31, 10 + i * 4, 35, (0xd9, 0x3a, 0x3a))
+    c.line(8, 35, 24, 31, (0xff, 0x7a, 0x5c))
+    c.line(29, 31, 29, 35, (0xd9, 0x3a, 0x3a))
+    c.save('grudge_logo.png')
+
+
+def lively_mobs():
+    """A small long-eared creature in mid hop, with the arcs of its jump."""
+    c = Canvas((0x10, 0x2a, 0x26), (0x18, 0x38, 0x31))
+    fur, lite, shade = (0xe0, 0x8f, 0x4a), (0xf6, 0xb8, 0x72), (0xa8, 0x5f, 0x30)
+    cream, mint = (0xfb, 0xe9, 0xc8), (0x7f, 0xe3, 0xb8)
+    for y in range(16, 24):
+        for x in range(12, 26):
+            if (x in (12, 25)) and y in (16, 23):
+                continue
+            c.put(x, y, lite if y < 18 else shade if y > 21 else fur)
+    for y in range(11, 20):
+        for x in range(22, 32):
+            if (x in (22, 31)) and y in (11, 19):
+                continue
+            c.put(x, y, lite if y < 13 else cream if y > 16 and x > 26 else fur)
+    for i in range(6):
+        c.put(23 - i // 2, 10 - i, fur)
+        c.put(24 - i // 2, 10 - i, cream if 0 < i < 5 else lite)
+        c.put(28 - i // 3, 10 - i, fur)
+        c.put(29 - i // 3, 10 - i, lite)
+    c.rect(28, 14, 28, 15, DARK)
+    c.put(31, 16, (0x5a, 0x2c, 0x24))
+    c.line(25, 23, 29, 26, fur)
+    c.line(24, 23, 28, 26, fur)
+    c.line(24, 24, 28, 27, shade)
+    c.line(13, 23, 9, 27, fur)
+    c.line(14, 23, 10, 27, fur)
+    c.line(14, 24, 10, 28, shade)
+    c.disc(10, 15, 2.6, lambda x, y, d: cream if d < 1.6 else lite)
+    for x, y in ((7, 32), (10, 30), (29, 30), (32, 32)):
+        c.put(x, y, mint)
+    for x in range(12, 29):
+        c.put(x, 33, (0x0a, 0x1a, 0x18), False)
+        if 14 < x < 26:
+            c.put(x, 34, (0x0a, 0x1a, 0x18), False)
+    c.line(5, 26, 8, 20, mint, False)
+    c.line(5, 20, 7, 16, mint, False)
+    c.line(33, 22, 34, 26, mint, False)
+    c.save('lively_mobs_logo.png')
+
+
 for f in (magic_balance, realms, pack_tweaks, thaumaturge_opac, botania_ars, tooltip_fixes, molten_metals, ars_facio,
-          neural_menagerie, twilight_rematch, boss_trophies, on_air, lean_gears, octo_arms_utility):
+          neural_menagerie, twilight_rematch, boss_trophies, on_air, lean_gears, octo_arms_utility, grudge, lively_mobs):
     f()
 print('saved')

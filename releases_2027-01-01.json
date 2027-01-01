@@ -1,0 +1,247 @@
+[
+ {
+  "key": "tweaks",
+  "id": 1848150,
+  "name": "Pack Tweaks",
+  "version": "1.29.0",
+  "repo": "mintmachine-tweaks",
+  "ci": "091d7fa5c889c46357a2f7fd59e290cca3aff541",
+  "jar": "mintmachine_tweaks-1.21.1-1.29.0.jar",
+  "keep": true,
+  "add": [
+   [
+    297039,
+    "optional"
+   ],
+   [
+    1360010,
+    "optional"
+   ],
+   [
+    482378,
+    "optional"
+   ],
+   [
+    655608,
+    "optional"
+   ],
+   [
+    308989,
+    "optional"
+   ],
+   [
+    "grudge",
+    "optional"
+   ]
+  ],
+  "changelog": "<p>Changes since 1.18.0:</p>\n<ul>\n<li><p><strong>Gear built from parts.</strong> With Silent Gear, packs can have chests, recipes and boss drops give finished gear of a chosen metal (<code>mintmachine_tweaks:built_gear</code>, the <code>build_gear</code> loot modifier). There are perks for the metals of Botania, L_Ender's Cataclysm, Twilight Forest and the Undergarden, scythes that harvest and replant, kitchen knives that do a cleaver's jobs, and built shears and shields that work wherever plain ones do.</p></li>\n<li><p><strong>Gear in JEI.</strong> Every part and piece of gear is listed under its own name with its own recipe, so a search for \"iron pickaxe\" finds it.</p></li>\n<li><p><strong>Safer with Tessellate.</strong> Tessellate ticks mobs and machines on several threads. Lists that TaCZ, Create: Sophisticated Air Tank, Lootr, Quark, Slag n' Embers and some 25 other mods share between those threads are made safe. Two of them had crashed test servers.</p></li>\n<li><p><strong>Climbing with an elytra on.</strong> Hanging on a ledge with ParCool, Space climbs up instead of opening the elytra.</p></li>\n<li><p><strong>One mod's jetpacks.</strong> With Create Jetpack installed, its jetpacks are the ones that can be made, and Create Stuff 'N Additions' can't. Ones players own keep working.</p></li>\n<li><p>The accessories screen closes on its key only with the same Alt, Shift or Ctrl held.</p></li>\n<li><p>Damage of boss bows is balanced, and boss health raised by Grudge counts past 1,024.</p></li>\n</ul>\n",
+  "url": "https://raw.githubusercontent.com/TheSkyFell/mintmachine-tweaks/091d7fa5c889c46357a2f7fd59e290cca3aff541/mintmachine_tweaks-1.21.1-1.29.0.jar",
+  "sha256": "a060a841c0e74a8a536b663601aa3f811f84b4224adc826130c8e2fabcfe959e",
+  "size": 818597,
+  "display": "Pack Tweaks 1.29.0 (NeoForge 1.21.1)"
+ },
+ {
+  "key": "grudge",
+  "id": null,
+  "name": "Grudge",
+  "version": "0.5.3",
+  "repo": "Grudge",
+  "ci": "0b798aa87f00a5cbbdc7c733e3a53ba261b8435c",
+  "jar": "grudge-1.21.1-0.5.3.jar",
+  "changelog": "<p>First release on CurseForge.</p>\n",
+  "url": "https://raw.githubusercontent.com/TheSkyFell/Grudge/0b798aa87f00a5cbbdc7c733e3a53ba261b8435c/grudge-1.21.1-0.5.3.jar",
+  "sha256": "bdc6e434d2ccd4022ed5c383216c541fdb3535dd214b0fe42d46ae0262d900b2",
+  "size": 226052,
+  "display": "Grudge 0.5.3 (NeoForge 1.21.1)",
+  "title": "Grudge",
+  "main": "Mobs",
+  "extra": [
+   "Adventure and RPG"
+  ],
+  "logo": "grudge_logo.png",
+  "license": "MIT",
+  "source": "https://github.com/TheSkyFell/Grudge",
+  "summary": "Monsters that keep up with each player, and a nemesis: the monster that kills you comes back for you, with an answer to the way you fight, until you beat it.",
+  "relations": [
+   [
+    401955,
+    "optional"
+   ],
+   [
+    1028108,
+    "optional"
+   ],
+   [
+    1606434,
+    "optional"
+   ],
+   [
+    636608,
+    "optional"
+   ],
+   [
+    1848150,
+    "optional"
+   ]
+  ],
+  "description": "<p>Grudge makes monsters keep up with each player, by that player's own strength. And a monster that kills you becomes your <strong>nemesis</strong>: it remembers you, learns how you fight, and comes back until you beat it.</p>\n<h3>Your nemesis</h3>\n<ul>\n<li>The monster that kills you gets a name, stands there for three seconds and vanishes. After 30 to 60 minutes of play it's back for you. Everyone has their own.</li>\n<li>It is ready for the way you fight: melee, ranged, magic, explosives or pets, and later also shields, jumping blows and hitting and running. Change your style and you have the better of it, until next time.</li>\n<li>It gains a level each time it beats you, up to five. It aims better, learns your habits, throws your own Ars Nouveau spells back at you, and at the top level rolls out of the way and climbs walls.</li>\n<li>If it can't get to you, it takes out a bow. If you wall yourself in, it leaves and comes back later.</li>\n<li>It carries the marks of your earlier fights, and it talks about them.</li>\n<li>Without the armor and weapon for a fair fight, it only shows up to taunt you, unless you hit it. Inside a claim (Open Parties and Claims) you are safe from it.</li>\n<li><code>/grudge nemesis</code> shows what it knows about you.</li>\n</ul>\n<h3>Monsters that keep up</h3>\n<ul>\n<li>Your strength is 0 with no gear and about 75 in netherite. Armor, enchantments and your best weapon count, guns and spells included. <code>/grudge strength</code> shows it.</li>\n<li>Monsters spawn with more health near strong players, bosses get theirs when the fight starts, and every hit scales by the player it lands on. Friends in different gear can fight side by side.</li>\n<li>From 5% to 30% of zombies, skeletons, piglins and vindicators carry a weapon that fits the players nearby. Some have bows.</li>\n</ul>\n<h3>Invasions</h3>\n<p>Waves of monsters with rewards at the end, set up in data files: <code>data/&lt;namespace&gt;/grudge/invasions/*.json</code>. A drink of your choice can start one (<code>grudge/invasion_drinks/*.json</code>), or <code>/grudge invasion start</code>. Only the players nearby see its storm. The mod ships none itself; the Create: Mint &amp; Machine modpack has five.</p>\n<h3>Settings</h3>\n<p><code>config/grudge-server.toml</code> switches each part on or off and has the numbers. Which weapons monsters carry, and which monsters never become a nemesis, are data files and tags.</p>\n<h3>Requirements</h3>\n<ul>\n<li>Minecraft 1.21.1, NeoForge 21.1.200 or later. Install it on both the server and the client.</li>\n<li>Optional: Ars Nouveau (its spells), TaCZ (guns count), Better Mob Combat - Reimagined (the roll and climb animations), Open Parties and Claims, and Pack Tweaks, which lets boss health go past 1,024.</li>\n<li>Doesn't run together with Adaptive Nemesis.</li>\n</ul>\n<h3>Credits</h3>\n<p>Grudge is based on <a href=\"https://github.com/LOVE-U987/Adaptive-Nemesis\">Adaptive Nemesis</a> by U_Love (MIT): the waves, the strength score and the scaling started there. It is an unofficial, separate mod, so please report problems here and not to U_Love.</p>\n<p>Made for the Create: Mint &amp; Machine modpack, but it works in any pack. Source is on GitHub (MIT).</p>\n<h3>AI disclosure</h3>\n<p>This mod was made with AI. Its code was written by Claude, Anthropic's AI model, using Claude Code, under TheSkyFell's direction. TheSkyFell decided what it does. Claude tested it on a server, and it is being tested in the Create: Mint &amp; Machine modpack. This description was also written with Claude. The logo is placeholder pixel art, drawn by a script Claude wrote, until TheSkyFell can afford to commission an artist. The full source and its history are on GitHub.</p>\n",
+  "logo_sha256": "4dca6872b2104f814ac36cdeb5f9d9a5a4de8bef3bbca812eb7709ebd2f6306a"
+ },
+ {
+  "key": "molten",
+  "id": 1859954,
+  "name": "Molten Metals",
+  "version": "1.3.0",
+  "repo": "mintmachine-molten",
+  "ci": "851946c718216a7d7006d319c480d04acc7485fd",
+  "jar": "mintmachine_molten-1.21.1-1.3.0.jar",
+  "keep": true,
+  "add": [
+   [
+    978675,
+    "optional"
+   ]
+  ],
+  "changelog": "<p>Changes since 1.1.1:</p>\n<ul>\n<li><p><strong>Molten diamond:</strong> diamonds and diamond blocks melt and cast, so diamond gear parts can be cast like the metals.</p></li>\n<li><p><strong>Molten tumbaga</strong> (Create: Totem Factory): ingot, nugget, sheet and block.</p></li>\n</ul>\n",
+  "url": "https://raw.githubusercontent.com/TheSkyFell/mintmachine-molten/851946c718216a7d7006d319c480d04acc7485fd/mintmachine_molten-1.21.1-1.3.0.jar",
+  "sha256": "f78de20d14a8ea95cabf0d9f80898917b817cdeec356e4e0fa0399dccb60d99a",
+  "size": 261868,
+  "display": "Molten Metals 1.3.0 (NeoForge 1.21.1)"
+ },
+ {
+  "key": "magic",
+  "id": 1848151,
+  "name": "Magic Balance",
+  "version": "1.6.1",
+  "repo": "mintmachine-magic",
+  "ci": "c3415f2e8549ad8591a056d6bdbbdff2a3dd5c58",
+  "jar": "mintmachine_magic-1.21.1-1.6.1.jar",
+  "keep": true,
+  "add": [
+   [
+    1125946,
+    "optional"
+   ],
+   [
+    854949,
+    "optional"
+   ]
+  ],
+  "changelog": "<p>Changes since 1.3.1:</p>\n<ul>\n<li><p><strong>Hexed Soil and Charmed Soil.</strong> In the dark, Hexed Soil spawns the biome's hostile mobs; Charmed Soil spawns its animals. Only while a player is within 32 blocks, and up to 8 mobs at once. Mobs standing on either can't teleport. Settings: <code>config/mintmachine_magic/spawning_soil.json</code>. They have no recipe of their own; the modpack makes them with a Witchery ritual.</p></li>\n<li><p><strong>Blackout Glass and Reinforced Blackout Glass.</strong> Clear to look through, but they let no light past. Touching blocks join into one window (needs Fusion). The reinforced one stands up to creepers and the Wither.</p></li>\n<li><p><strong>Held items in Witchery's wolf and werewolf forms.</strong> The wolf carries the item in its mouth, the werewolf in its hands.</p></li>\n</ul>\n",
+  "url": "https://raw.githubusercontent.com/TheSkyFell/mintmachine-magic/c3415f2e8549ad8591a056d6bdbbdff2a3dd5c58/mintmachine_magic-1.21.1-1.6.1.jar",
+  "sha256": "9906806ef1f2d1bec2cc0b486337defd8af359e359419b3079b98de6cf7e3c3d",
+  "size": 115348,
+  "display": "Magic Balance 1.6.1 (NeoForge 1.21.1)"
+ },
+ {
+  "key": "botania",
+  "id": 1848133,
+  "name": "Botania & Ars Nouveau Balance",
+  "version": "1.1.2",
+  "repo": "botania-ars-balance",
+  "ci": "d76ee74fb417deef45b049471f420c700715571d",
+  "jar": "botania_ars_balance-1.21.1-1.1.2.jar",
+  "keep": true,
+  "add": [],
+  "changelog": "<p>Changes since 1.1.1:</p>\n<ul>\n<li><p>Works with Botania Revived 3.0.13. That version changed the Agricarnation, and growth it bought with mana earned Source again. Older versions still work.</p></li>\n</ul>\n",
+  "url": "https://raw.githubusercontent.com/TheSkyFell/botania-ars-balance/d76ee74fb417deef45b049471f420c700715571d/botania_ars_balance-1.21.1-1.1.2.jar",
+  "sha256": "acda1baa0c78d2904e4185780bb71fac8933620a33c47258b0eec068c746ae61",
+  "size": 19250,
+  "display": "Botania & Ars Nouveau Balance 1.1.2 (NeoForge 1.21.1)"
+ },
+ {
+  "key": "octo",
+  "id": 1909715,
+  "name": "Octo Arms Utility",
+  "version": "1.1.1",
+  "repo": "octo-arms-utility",
+  "ci": "fd9ffa800b13dfe40644c2868fcdccc8612f976f",
+  "jar": "octo_arms_utility-1.21.1-1.1.1.jar",
+  "keep": true,
+  "add": [
+   [
+    655608,
+    "optional"
+   ]
+  ],
+  "changelog": "<p>Changes since 1.1.0:</p>\n<ul>\n<li><p>Create Jetpack's jetpacks count as flight gear while they have air: turning the Rig off with one on lets go at once.</p></li>\n</ul>\n",
+  "url": "https://raw.githubusercontent.com/TheSkyFell/octo-arms-utility/fd9ffa800b13dfe40644c2868fcdccc8612f976f/octo_arms_utility-1.21.1-1.1.1.jar",
+  "sha256": "f200ab8d3a653a00805ae33b51ffa5ce817d9c3c9bf6b7763d093e0f2570e6b3",
+  "size": 72436,
+  "display": "Octo Arms Utility 1.1.1 (NeoForge 1.21.1)"
+ },
+ {
+  "key": "jetpack",
+  "id": 1828365,
+  "name": "Jetpack Curio Compat",
+  "version": "1.4.0",
+  "repo": "sa-jetpack-curio-compat",
+  "ci": "9d722c35b4f30a2e22ddc61547dc2f7afb64d122",
+  "jar": "sa_jetpack_curio_compat-1.21.1-1.4.0.jar",
+  "keep": true,
+  "add": [
+   [
+    655608,
+    "optional"
+   ]
+  ],
+  "changelog": "<p>Changes since 1.3.0:</p>\n<ul>\n<li><p><strong>Create Jetpack's jetpacks</strong> go in the Jetpack slot too. They fly from there and show on your back, over a chestplate if you wear one.</p></li>\n<li><p><strong>The Tank slots are gone.</strong> What was in them goes back to your inventory the next time you log in. Tanks still refuel a jetpack from the inventory.</p></li>\n</ul>\n",
+  "url": "https://raw.githubusercontent.com/TheSkyFell/sa-jetpack-curio-compat/9d722c35b4f30a2e22ddc61547dc2f7afb64d122/sa_jetpack_curio_compat-1.21.1-1.4.0.jar",
+  "sha256": "f7cd1a72a1e636cd8f39de17011e435bd2033334ece4dfcf7099daffd1b8fc75",
+  "size": 37687,
+  "display": "Jetpack Curio Compat 1.4.0 (NeoForge 1.21.1)"
+ },
+ {
+  "key": "trophies",
+  "id": 1883639,
+  "name": "Boss Trophies",
+  "version": "1.1.0",
+  "repo": "boss-trophies",
+  "ci": "6c42c02455dce2ec9b07ca924eb45229b24a7a1d",
+  "jar": "boss_trophies-1.21.1-1.1.0.jar",
+  "keep": true,
+  "add": [
+   [
+    1314084,
+    "optional"
+   ],
+   [
+    938917,
+    "optional"
+   ]
+  ],
+  "changelog": "<p>Changes since 1.0.0:</p>\n<ul>\n<li><p><strong>Trophies are now the bosses' heads,</strong> in place of the small moving figures. They stand on the floor, hang on a wall, or can be worn in the helmet slot, or in the hat slot with Accessories. Trophies you already have change by themselves.</p></li>\n<li><p><strong>Bosses'Rise:</strong> heads for its five bosses. They drop them when a data pack adds them to the trophy list.</p></li>\n<li><p>Resource packs and KubeJS can add or change heads with small files; the format is in the README on GitHub.</p></li>\n<li><p>Integrated Aether's four Keepers no longer drop a trophy.</p></li>\n</ul>\n",
+  "url": "https://raw.githubusercontent.com/TheSkyFell/boss-trophies/6c42c02455dce2ec9b07ca924eb45229b24a7a1d/boss_trophies-1.21.1-1.1.0.jar",
+  "sha256": "a7dd9eea0f13076a470c483ae2266b8a1b7a31eb5216e295cc5defcf0d94a2a5",
+  "size": 97018,
+  "display": "Boss Trophies 1.1.0 (NeoForge 1.21.1)"
+ },
+ {
+  "key": "lively",
+  "id": null,
+  "title": "Mint & Machine Lively Mobs",
+  "name": "Lively Mobs",
+  "version": "1.0.0",
+  "jar": "Mint and Machine Lively Mobs.zip",
+  "url": null,
+  "sha256": "759ebd308988c17ccf4f4b720545e19c8f0b8c2b7ec36c6977b82b0b84bd7eb2",
+  "size": 203358,
+  "display": "Lively Mobs 1.0.0 (1.21.1)",
+  "logo": "lively_mobs_logo.png",
+  "license": "MIT",
+  "summary": "Livelier movement for 198 mobs from the Twilight Forest, the Undergarden, the Aether, Naturalist, Witchery and 18 more sources. Goes with Fresh Animations.",
+  "changelog": "<p>First release.</p>\n",
+  "relations": [
+   [
+    844662,
+    "required"
+   ],
+   [
+    453763,
+    "optional"
+   ]
+  ],
+  "description": "<p>Many modded mobs walk stiffly next to ones that Fresh Animations brings to life. This pack gives 198 of them movement of their own: they breathe, look around, put weight into their steps, reach for you when they hunt and swing with their whole body. Tails, ears and wings move too.</p>\n<p>It only adds movement. Every mob keeps its own model and texture.</p>\n<h3>Mobs</h3>\n<ul>\n<li><strong>Many:</strong> The Twilight Forest, Naturalist, The Undergarden, Just Another Witchery Remake, The Aether and Thaumaturge</li>\n<li><strong>Some:</strong> Friends&amp;Foes, WilderNature, Deep Aether, Quark, Forbidden and Arcanus, L_Ender's Cataclysm, Ecologics, Meadow, and a few vanilla ones</li>\n<li><strong>One each:</strong> Supplementaries, Crabber's Delight, Hearth and Harvest, Vinery, BloomingNature, Alpine Whispers, Create: Misc &amp; Things and Create Riftborne</li>\n</ul>\n<p>Mods you don't have are skipped. Mobs that are animated well already, and ones with their own animation system (GeckoLib), are left alone.</p>\n<h3>Requirements</h3>\n<ul>\n<li>Minecraft 1.21.1 with <strong>Entity Model Features</strong>. Only needed on your own computer, not on the server.</li>\n<li>Made to go with Fresh Animations, which covers the vanilla mobs. None of its files are in here.</li>\n</ul>\n<p>Put it above Fresh Animations and its extensions in the resource pack list.</p>\n<p>Made for the Create: Mint &amp; Machine modpack, and free to use in any other (MIT).</p>\n<h3>AI disclosure</h3>\n<p>This resource pack was made with AI. Its animations were written by Claude, Anthropic's AI model, using Claude Code, under TheSkyFell's direction. TheSkyFell decided what it does. Claude filmed the mobs in a test game, and it is being tested in the Create: Mint &amp; Machine modpack. This description was also written with Claude. The logo is placeholder pixel art, drawn by a script Claude wrote, until TheSkyFell can afford to commission an artist.</p>\n",
+  "logo_sha256": "bf55e67e106146d0a97566bbc9f2648dc0e9f370ee5d892260a020fd2d73ca69"
+ }
+]
